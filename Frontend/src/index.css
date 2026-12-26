@@ -1,111 +1,196 @@
-:root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+@import "tailwindcss";
 
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
+@theme {
+  --color-obsidian: #0E0F12;
+  --color-ink: #16181D;
+  --color-charcoal: #22252C;
+  --color-gold: #E5A94C;
+  --color-gold-bright: #F3BE63;
+  --color-gold-deep: #B87D24;
+  --color-ivory: #FAF8F4;
+  --color-limestone: #F2ECE1;
+  --color-sand: #E6DDD0;
+  --color-slate-muted: #5A5E6A;
 
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+}
 
-  @media (max-width: 1024px) {
-    font-size: 16px;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    color-scheme: light;
+    overflow-x: clip;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-ivory);
+    color: #111216;
+    overflow-x: clip;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-gold-deep);
+    outline-offset: 2px;
   }
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
-  }
-
-  #social .button-icon {
-    filter: invert(1) brightness(2);
-  }
+/* Blueprint drafting grid backgrounds */
+.bg-blueprint-light {
+  background-image:
+    linear-gradient(to right, rgba(184, 125, 36, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(184, 125, 36, 0.06) 1px, transparent 1px);
+  background-size: 56px 56px;
 }
 
-body {
-  margin: 0;
+.bg-blueprint-dark {
+  background-image:
+    linear-gradient(to right, rgba(229, 169, 76, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(229, 169, 76, 0.07) 1px, transparent 1px);
+  background-size: 64px 64px;
 }
 
-#root {
-  width: 1126px;
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
+/* Hero Carousel Track (native scroll-snap foundation) */
+.hero-carousel-track {
   display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  touch-action: pan-x pan-y;
 }
 
-h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
+.hero-carousel-track::-webkit-scrollbar {
+  display: none;
 }
 
-h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
+@media (prefers-reduced-motion: no-preference) {
+  .hero-carousel-track {
+    scroll-behavior: smooth;
   }
 }
-h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
+
+.hero-carousel-slide {
+  flex: 0 0 100%;
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
+}
+
+/* Subtle Ken Burns scale on active slide only when motion is allowed */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes ken-burns {
+    from {
+      transform: scale(1.02);
+    }
+    to {
+      transform: scale(1.08);
+    }
+  }
+
+  .hero-active-img {
+    animation: ken-burns 9s ease-out forwards;
+  }
+
+  /* Slow ticker marquee */
+  @keyframes ticker-scroll {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  .ticker-track {
+    animation: ticker-scroll 34s linear infinite;
+  }
+
+  .ticker-wrapper:hover .ticker-track,
+  .ticker-wrapper:focus-within .ticker-track {
+    animation-play-state: paused;
   }
 }
-p {
-  margin: 0;
+
+/* Native CSS scroll-entry reveal (progressive enhancement with graceful static fallback) */
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    @keyframes arch-reveal {
+      from {
+        opacity: 0.2;
+        translate: 0 24px;
+      }
+      to {
+        opacity: 1;
+        translate: 0 0;
+      }
+    }
+
+    .reveal-on-scroll {
+      animation: arch-reveal auto ease-out both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 35%;
+    }
+  }
 }
 
-code,
-.counter {
-  font-family: var(--mono);
-  display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
+/* Dropdown entry transition */
+.dropdown-panel {
+  transition: opacity 0.18s ease-out, transform 0.18s ease-out;
 }
 
-code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
+@starting-style {
+  .dropdown-panel {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+/* Modal dialog styling */
+dialog.lightbox-dialog::backdrop {
+  background: rgba(10, 11, 14, 0.86);
+  backdrop-filter: blur(8px);
+}
+
+dialog.lightbox-dialog[open] {
+  display: grid;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog.lightbox-dialog {
+    transition: opacity 0.22s ease-out, transform 0.22s ease-out, display 0.22s allow-discrete, overlay 0.22s allow-discrete;
+    transition-behavior: allow-discrete;
+    opacity: 0;
+    transform: scale(0.96);
+  }
+
+  dialog.lightbox-dialog[open] {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  @starting-style {
+    dialog.lightbox-dialog[open] {
+      opacity: 0;
+      transform: scale(0.96);
+    }
+  }
+}
+
+/* Subtle diagonal architectural rule hatch */
+.hatch-gold {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(229, 169, 76, 0.18),
+    rgba(229, 169, 76, 0.18) 1px,
+    transparent 1px,
+    transparent 10px
+  );
 }
