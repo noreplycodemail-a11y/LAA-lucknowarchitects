@@ -28,7 +28,7 @@ const JoinCTASection = () => {
       {/* Full-Width Sharp Split Layout */}
       <div className="relative grid w-full items-stretch lg:grid-cols-12">
         {/* Left Content (aligned with site container left edge) */}
-        <div className="relative z-10 flex flex-col justify-center px-5 py-16 sm:px-8 lg:col-span-7 lg:py-24 lg:pl-[max(2.5rem,calc((100vw-1380px)/2+2.5rem))] lg:pr-14">
+        <div className="relative z-10 flex flex-col justify-center px-5 py-14 sm:px-8 sm:py-16 lg:col-span-7 lg:py-24 lg:pl-[max(2.5rem,calc((100vw-1380px)/2+2.5rem))] lg:pr-14">
           <p className="inline-flex items-center gap-3 text-[11.5px] font-bold uppercase tracking-[0.22em] text-[#F3BE63]">
             <span className="h-[1.5px] w-8 bg-[#E5A94C]" aria-hidden="true" />
             Lucknow Architects Association
@@ -50,10 +50,10 @@ const JoinCTASection = () => {
             explore opportunities and become part of the LAA community.
           </p>
 
-          <div className="mt-9 flex flex-wrap items-center gap-4">
+          <div className="mt-8 flex flex-col gap-3 sm:mt-9 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
             <Link
               to="/join"
-              className="group inline-flex h-[50px] items-center gap-2.5 rounded-full bg-gradient-to-r from-[#F4C46A] to-[#DC9C3A] px-8 text-[13px] font-bold uppercase tracking-[0.06em] text-[#141416] shadow-[0_12px_28px_rgba(229,169,76,0.25)] transition-all hover:brightness-105"
+              className="group inline-flex h-[48px] w-full items-center justify-center gap-2.5 rounded-full bg-gradient-to-r from-[#F4C46A] to-[#DC9C3A] px-8 text-[12.5px] font-bold uppercase tracking-[0.06em] text-[#141416] shadow-[0_12px_28px_rgba(229,169,76,0.25)] transition-all hover:brightness-105 sm:h-[50px] sm:w-auto sm:text-[13px]"
             >
               Become a Member
               <ArrowUpRight
@@ -63,7 +63,7 @@ const JoinCTASection = () => {
             </Link>
             <Link
               to="/contact"
-              className="group inline-flex h-[50px] items-center gap-2 rounded-full border border-white/28 bg-white/[0.04] px-7 text-[13px] font-bold uppercase tracking-[0.06em] text-white transition-colors hover:border-[#F3BE63] hover:text-[#F3BE63]"
+              className="group inline-flex h-[48px] w-full items-center justify-center gap-2 rounded-full border border-white/28 bg-white/[0.04] px-7 text-[12.5px] font-bold uppercase tracking-[0.06em] text-white transition-colors hover:border-[#F3BE63] hover:text-[#F3BE63] sm:h-[50px] sm:w-auto sm:text-[13px]"
             >
               Contact Us
               <ArrowRight
@@ -75,7 +75,7 @@ const JoinCTASection = () => {
         </div>
 
         {/* Right Full-Bleed Sharp Architectural Showcase Image */}
-        <div className="relative min-h-[300px] overflow-hidden lg:col-span-5 lg:min-h-[440px]">
+        <div className="relative min-h-[240px] overflow-hidden sm:min-h-[300px] lg:col-span-5 lg:min-h-[440px]">
           <img
             src={MEDIA.heroModern}
             alt="Contemporary brass jali architectural pavilion illuminated at dusk"

@@ -38,7 +38,7 @@ const Footer = () => {
       <div className="bg-blueprint-dark pointer-events-none absolute inset-0 opacity-60" aria-hidden="true" />
       <div className="h-[2px] w-full bg-gradient-to-r from-transparent via-[#E5A94C] to-transparent" aria-hidden="true" />
 
-      <div className="relative mx-auto max-w-[1380px] px-5 pb-12 pt-16 lg:px-8 lg:pt-20">
+      <div className="relative mx-auto max-w-[1380px] px-5 pb-10 pt-12 sm:pb-12 sm:pt-16 lg:px-8 lg:pt-20">
         {/* Top Row: Brand Statement + Newsletter */}
         <div className="grid gap-10 border-b border-white/10 pb-14 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-6">

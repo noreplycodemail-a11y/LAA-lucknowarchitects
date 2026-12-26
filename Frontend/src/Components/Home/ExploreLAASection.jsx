@@ -58,7 +58,7 @@ const ExploreLAASection = () => {
   return (
     <section
       aria-labelledby="explore-heading"
-      className="relative overflow-hidden border-t border-[#E3D8C6] bg-[#F0EAE0] py-20 lg:py-24"
+      className="relative overflow-hidden border-t border-[#E3D8C6] bg-[#F0EAE0] py-14 sm:py-20 lg:py-24"
     >
       {/* Subtle Top-Left Blueprint Arc */}
       <svg
@@ -162,7 +162,7 @@ const ExploreLAASection = () => {
                     to={row.to}
                     onMouseEnter={() => setActiveIdx(idx)}
                     onFocus={() => setActiveIdx(idx)}
-                    className={`group relative flex h-full items-center justify-between gap-5 overflow-hidden rounded-xl border px-6 py-6 transition-all duration-300 sm:px-7 ${
+                    className={`group relative flex h-full items-center justify-between gap-3 overflow-hidden rounded-xl border px-4 py-5 transition-all duration-300 sm:gap-5 sm:px-7 sm:py-6 ${
                       isActive
                         ? 'border-[#141416] bg-[#121316] text-white shadow-[0_20px_44px_rgba(14,15,18,0.18)]'
                         : 'border-[#E4D8C1] bg-white text-[#141416] shadow-[0_8px_22px_rgba(20,18,14,0.04)] hover:border-[#D99B38]'
@@ -186,15 +186,15 @@ const ExploreLAASection = () => {
                       {row.no}
                     </span>
 
-                    <div className="relative flex min-w-0 items-center gap-5 sm:gap-6">
+                    <div className="relative flex min-w-0 items-center gap-3.5 sm:gap-6">
                       <span
-                        className={`inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full border transition-colors duration-300 ${
+                        className={`inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border transition-colors duration-300 sm:h-12 sm:w-12 ${
                           isActive
                             ? 'border-[#E5A94C]/40 bg-[#E5A94C]/14 text-[#F3BE63]'
                             : 'border-[#E6DAC4] bg-[#F5EEE0] text-[#9E6C22]'
                         }`}
                       >
-                        <Icon className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
+                        <Icon className="h-4 w-4 sm:h-5 sm:w-5" strokeWidth={1.75} aria-hidden="true" />
                       </span>
 
                       <div className="min-w-0">
@@ -206,7 +206,7 @@ const ExploreLAASection = () => {
                           {row.no}
                         </span>
                         <h3
-                          className={`mt-0.5 text-[20px] font-bold leading-snug tracking-tight ${
+                          className={`mt-0.5 text-[17.5px] font-bold leading-snug tracking-tight sm:text-[20px] ${
                             isActive ? 'text-white' : 'text-[#141416]'
                           }`}
                         >
@@ -225,7 +225,7 @@ const ExploreLAASection = () => {
                     {/* Circular Arrow Action Badge */}
                     <span
                       aria-hidden="true"
-                      className={`relative inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border transition-all duration-300 ${
+                      className={`relative inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border transition-all duration-300 sm:h-11 sm:w-11 ${
                         isActive
                           ? 'border-[#E5A94C] bg-[#E5A94C] text-[#141416]'
                           : 'border-[#E0D5C2] bg-[#FAF7F2] text-[#141416] group-hover:border-[#D99B38]'

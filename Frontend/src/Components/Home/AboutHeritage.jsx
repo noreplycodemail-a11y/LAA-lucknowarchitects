@@ -44,7 +44,7 @@ const AboutHeritage = () => {
   return (
     <section
       aria-labelledby="about-heading"
-      className="relative overflow-hidden bg-[#FAF7F2] py-20 lg:py-24"
+      className="relative overflow-hidden bg-[#FAF7F2] py-14 sm:py-20 lg:py-24"
     >
       {/* Subtle Blueprint Geometry Arcs in Top-Right Corner */}
       <svg
@@ -63,7 +63,7 @@ const AboutHeritage = () => {
       {/* Delicate Architectural Elevation Watermark along Bottom Center */}
       <svg
         aria-hidden="true"
-        className="pointer-events-none absolute bottom-0 left-1/2 h-[115px] w-[620px] -translate-x-1/2 text-[#B89763]/16 sm:h-[135px]"
+        className="pointer-events-none absolute bottom-0 left-1/2 h-[90px] w-[min(96vw,620px)] -translate-x-1/2 text-[#B89763]/16 sm:h-[135px]"
         viewBox="0 0 620 135"
         fill="none"
       >
@@ -131,20 +131,20 @@ const AboutHeritage = () => {
 
             <div>
               {/* 3 Circular Badge Icon Highlights with Vertical Hairline Dividers */}
-              <div className="mt-7 grid grid-cols-1 gap-6 sm:grid-cols-3 sm:gap-0">
+              <div className="mt-7 grid grid-cols-3 gap-3 text-center sm:gap-0 sm:text-left">
                 {HIGHLIGHTS.map((item, idx) => {
                   const Icon = item.icon
                   return (
                     <div
                       key={item.line1}
                       className={`${
-                        idx > 0 ? 'sm:border-l sm:border-[#E6DAC4] sm:pl-6' : ''
-                      } ${idx < HIGHLIGHTS.length - 1 ? 'sm:pr-4' : ''}`}
+                        idx > 0 ? 'border-l border-[#E6DAC4] pl-2.5 sm:pl-6' : ''
+                      } ${idx < HIGHLIGHTS.length - 1 ? 'pr-2 sm:pr-4' : ''}`}
                     >
-                      <span className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#EFE5D4] text-[#9E6C22]">
-                        <Icon className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
+                      <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#EFE5D4] text-[#9E6C22] sm:h-11 sm:w-11">
+                        <Icon className="h-4 w-4 sm:h-5 sm:w-5" strokeWidth={1.75} aria-hidden="true" />
                       </span>
-                      <p className="mt-3 text-[14.5px] font-bold leading-snug text-[#141416]">
+                      <p className="mt-2.5 text-[12.5px] font-bold leading-snug text-[#141416] sm:mt-3 sm:text-[14.5px]">
                         <span className="block">{item.line1}</span>
                         <span className="block">{item.line2}</span>
                       </p>
@@ -194,7 +194,7 @@ const AboutHeritage = () => {
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true, amount: 0.25 }}
                 transition={{ duration: 0.65, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-                className="relative z-10 -mr-2 w-[21%] min-w-[74px] shrink-0 drop-shadow-[0_18px_30px_rgba(20,18,14,0.12)] sm:-mr-3"
+                className="relative z-10 -mr-1.5 w-[19%] min-w-0 shrink-0 drop-shadow-[0_18px_30px_rgba(20,18,14,0.12)] sm:-mr-3 sm:w-[21%]"
               >
                 <div
                   className="bg-white p-[4px]"
@@ -267,13 +267,13 @@ const AboutHeritage = () => {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.3 }}
                   transition={{ duration: 0.55, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
-                  className="relative z-30 mx-auto -mt-[70px] w-[82%] bg-gradient-to-br from-[#F4CA74] via-[#DCA042] to-[#B07620] px-5 py-3.5 shadow-[0_18px_36px_rgba(14,15,18,0.2)] sm:-mt-[78px] sm:px-6 sm:py-4"
+                  className="relative z-30 mx-auto -mt-[48px] w-[92%] bg-gradient-to-br from-[#F4CA74] via-[#DCA042] to-[#B07620] px-3.5 py-2.5 shadow-[0_18px_36px_rgba(14,15,18,0.2)] sm:-mt-[78px] sm:w-[82%] sm:px-6 sm:py-4"
                 >
-                  <p className="flex items-center gap-3 text-[10.5px] font-bold uppercase tracking-[0.2em] text-[#1D1B16]/85">
+                  <p className="flex items-center gap-2 text-[9px] font-bold uppercase tracking-[0.18em] text-[#1D1B16]/85 sm:gap-3 sm:text-[10.5px] sm:tracking-[0.2em]">
                     <span>Established</span>
                     <span className="h-px flex-1 bg-[#1D1B16]/35" aria-hidden="true" />
                   </p>
-                  <p className="mt-1 text-[clamp(1.08rem,1.6vw,1.35rem)] font-bold italic leading-tight tracking-tight text-[#141416]">
+                  <p className="mt-1 text-[clamp(0.92rem,1.6vw,1.35rem)] font-bold italic leading-tight tracking-tight text-[#141416]">
                     In the Late Sixties
                   </p>
                 </motion.div>
@@ -285,7 +285,7 @@ const AboutHeritage = () => {
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true, amount: 0.25 }}
                 transition={{ duration: 0.65, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
-                className="relative z-10 -ml-2 w-[21%] min-w-[74px] shrink-0 drop-shadow-[0_18px_30px_rgba(20,18,14,0.12)] sm:-ml-3"
+                className="relative z-10 -ml-1.5 w-[19%] min-w-0 shrink-0 drop-shadow-[0_18px_30px_rgba(20,18,14,0.12)] sm:-ml-3 sm:w-[21%]"
               >
                 <div
                   className="bg-white p-[4px]"

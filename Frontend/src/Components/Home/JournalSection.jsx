@@ -57,7 +57,7 @@ const JournalSection = () => {
   return (
     <section
       aria-labelledby="journal-heading"
-      className="bg-white py-20 lg:py-24"
+      className="bg-white py-14 sm:py-20 lg:py-24"
     >
       <div className="mx-auto max-w-[1380px] px-5 lg:px-10">
         {/* Header */}
@@ -143,11 +143,11 @@ const JournalSection = () => {
               </div>
 
               {/* Right: Calm Editorial Typography */}
-              <div className="relative flex flex-col justify-between p-6 sm:col-span-7 sm:p-7">
+              <div className="relative flex flex-col justify-between p-5 sm:col-span-7 sm:p-7">
                 {/* Giant Faint Issue Numeral */}
                 <span
                   aria-hidden="true"
-                  className="pointer-events-none absolute right-4 top-2 select-none text-[64px] font-extrabold leading-none tracking-[-0.06em] text-[#B37927]/[0.07]"
+                  className="pointer-events-none absolute right-4 top-2 select-none text-[46px] font-extrabold leading-none tracking-[-0.06em] text-[#B37927]/[0.07] sm:text-[64px]"
                 >
                   {post.no}
                 </span>

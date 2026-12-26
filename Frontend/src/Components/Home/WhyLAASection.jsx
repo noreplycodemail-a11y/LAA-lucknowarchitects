@@ -33,7 +33,7 @@ const WhyLAASection = () => {
   return (
     <section
       aria-labelledby="why-laa-heading"
-      className="relative overflow-hidden bg-[#0E0F12] py-20 text-white lg:py-28"
+      className="relative overflow-hidden bg-[#0E0F12] py-14 text-white sm:py-20 lg:py-28"
     >
       {/* Vivid Architectural Heritage Courtyard Night Background (fixed subtle depth) */}
       <div
@@ -75,7 +75,7 @@ const WhyLAASection = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.5, delay: idx * 0.06, ease: [0.22, 1, 0.36, 1] }}
-                className="group relative flex flex-col justify-between overflow-hidden rounded-xl border border-white/18 bg-[#0E0F12]/58 p-7 backdrop-blur-md transition-all duration-500 hover:-translate-y-1.5 hover:border-[#F3BE63]"
+                className="group relative flex flex-col justify-between overflow-hidden rounded-xl border border-white/18 bg-[#0E0F12]/58 p-6 backdrop-blur-md transition-all duration-500 hover:-translate-y-1.5 hover:border-[#F3BE63] sm:p-7"
               >
                 {/* Smooth Rising Golden-Amber Color Overlay on Hover */}
                 <span

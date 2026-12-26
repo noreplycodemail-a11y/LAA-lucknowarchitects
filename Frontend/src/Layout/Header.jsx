@@ -221,8 +221,8 @@ const Header = () => {
         >
           <div
             ref={navRef}
-            className={`mx-auto flex max-w-[1440px] items-center justify-between gap-3 px-5 transition-[height] duration-300 lg:px-8 2xl:px-10 ${
-              scrolled ? 'h-[70px]' : 'h-[80px]'
+            className={`mx-auto flex max-w-[1440px] items-center justify-between gap-3 px-4 transition-[height] duration-300 sm:px-5 lg:px-8 2xl:px-10 ${
+              scrolled ? 'h-[64px] sm:h-[70px]' : 'h-[72px] sm:h-[80px]'
             }`}
           >
             {/* Logo + Vertical Hairline Divider */}
@@ -232,7 +232,7 @@ const Header = () => {
                 className="shrink-0 rounded-sm py-1 transition-opacity hover:opacity-90"
                 aria-label="Lucknow Architects Association — Home"
               >
-                <LogoMark className={`transition-transform duration-300 ${scrolled ? 'scale-95 origin-left' : 'scale-100'}`} />
+                <LogoMark className={`!h-9 sm:!h-11 transition-transform duration-300 ${scrolled ? 'scale-95 origin-left' : 'scale-100'}`} />
               </Link>
               <span
                 className="hidden h-9 w-px bg-[#E5E2DC] xl:block"
@@ -421,7 +421,7 @@ const Header = () => {
                 transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
                 className="overflow-hidden border-t border-[#E6DDD0] bg-[#FAF8F4] xl:hidden"
               >
-                <div className="max-h-[calc(100dvh-76px)] overflow-y-auto px-5 pb-6 pt-3">
+                <div className="max-h-[calc(100dvh-72px)] overflow-y-auto px-4 pb-6 pt-3 sm:px-5">
                   <nav aria-label="Mobile Primary">
                     <ul className="divide-y divide-[#E6DDD0]/80">
                       {NAV_ITEMS.map((item) => {

@@ -105,7 +105,7 @@ const TestimonialsSection = () => {
   return (
     <section
       aria-labelledby="testimonials-heading"
-      className="border-b border-[#E3D8C6] bg-[#F0EAE0] py-20 lg:py-24"
+      className="border-b border-[#E3D8C6] bg-[#F0EAE0] py-14 sm:py-20 lg:py-24"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >
@@ -161,7 +161,7 @@ const TestimonialsSection = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.45, delay: Math.min(idx * 0.05, 0.2) }}
-              className="flex w-[86%] shrink-0 snap-start flex-col justify-between rounded-xl border border-[#E6DAC4] bg-white p-8 shadow-[0_12px_30px_rgba(20,18,14,0.04)] sm:w-[48%] lg:w-[calc(33.333%-16px)]"
+              className="flex w-[90%] shrink-0 snap-start flex-col justify-between rounded-xl border border-[#E6DAC4] bg-white p-6 shadow-[0_12px_30px_rgba(20,18,14,0.04)] sm:w-[48%] sm:p-8 lg:w-[calc(33.333%-16px)]"
             >
               <div>
                 <div className="flex items-center justify-between">

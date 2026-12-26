@@ -81,9 +81,9 @@ const HeroCarousel = () => {
       aria-label="Lucknow Architects Association highlights"
       onKeyDown={handleKeyDown}
     >
-      {/* Sized so Header (~120px) + Hero + Slim Ticker fit cleanly within a single screen */}
+      {/* Mobile: 72px header + 34px ticker = 106px | Desktop: 120px header + 34px ticker = 154px */}
       <div
-        className="relative h-[calc(100dvh-154px)] min-h-[470px] max-h-[680px] w-full overflow-hidden"
+        className="relative h-[calc(100dvh-106px)] min-h-[490px] max-h-[680px] w-full overflow-hidden md:h-[calc(100dvh-154px)] md:min-h-[470px]"
         onTouchStart={handleTouchStart}
         onTouchEnd={handleTouchEnd}
       >
@@ -125,12 +125,12 @@ const HeroCarousel = () => {
         />
 
         {/* Editorial Content — Minimal, Spacious, Bottom-Left Anchored */}
-        <div className="relative z-10 mx-auto flex h-full max-w-[1440px] flex-col justify-between px-5 py-8 sm:py-10 lg:px-14 lg:py-12">
+        <div className="relative z-10 mx-auto flex h-full max-w-[1440px] flex-col justify-between px-4 py-6 sm:px-6 sm:py-10 lg:px-14 lg:py-12">
           {/* Top Minimal Meta Row */}
-          <div className="flex items-center justify-between text-[11px] font-mono uppercase tracking-[0.22em] text-white/70">
-            <span className="inline-flex items-center gap-3">
-              <span className="text-[#F3BE63]">{activeSlide.id}</span>
-              <span className="h-px w-8 bg-white/30" aria-hidden="true" />
+          <div className="flex items-center justify-between text-[10.5px] font-mono uppercase tracking-[0.18em] text-white/75 sm:text-[11px] sm:tracking-[0.22em]">
+            <span className="inline-flex min-w-0 items-center gap-2.5 sm:gap-3">
+              <span className="shrink-0 text-[#F3BE63]">{activeSlide.id}</span>
+              <span className="h-px w-6 shrink-0 bg-white/30 sm:w-8" aria-hidden="true" />
               <span className="truncate">{activeSlide.eyebrow}</span>
             </span>
             <span className="hidden text-white/55 sm:inline">
@@ -139,7 +139,7 @@ const HeroCarousel = () => {
           </div>
 
           {/* Center-Lower Editorial Typography */}
-          <div className="mt-auto max-w-2xl pb-8 sm:pb-10">
+          <div className="mt-auto max-w-2xl pb-6 sm:pb-10">
             <AnimatePresence mode="wait">
               <motion.div
                 key={activeSlide.id}
@@ -148,22 +148,22 @@ const HeroCarousel = () => {
                 exit={{ opacity: 0, y: -12 }}
                 transition={{ duration: 0.48, ease: [0.22, 1, 0.36, 1] }}
               >
-                <HeadingTag className="text-[clamp(2.3rem,5vw,4.25rem)] font-light leading-[1.06] tracking-[-0.03em] text-white">
+                <HeadingTag className="text-[clamp(2rem,8.5vw,4.25rem)] font-light leading-[1.06] tracking-[-0.03em] text-white">
                   <span className="block font-semibold">{activeSlide.titleTop}</span>
                   <span className="mt-0.5 block font-serif font-medium italic text-[#F3BE63]">
                     {activeSlide.titleAccent}
                   </span>
                 </HeadingTag>
 
-                <p className="mt-4 max-w-lg text-[14.5px] leading-relaxed text-white/78 sm:text-[15.5px]">
+                <p className="mt-3.5 max-w-lg text-[14px] leading-relaxed text-white/80 sm:mt-4 sm:text-[15.5px]">
                   {activeSlide.description}
                 </p>
 
                 {/* Minimalist Actions — clean slim pill + underline link */}
-                <div className="mt-7 flex flex-wrap items-center gap-6">
+                <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3 sm:mt-7 sm:gap-6">
                   <Link
                     to={activeSlide.primaryCta.to}
-                    className="group inline-flex h-11 items-center gap-2 rounded-full bg-white px-6 text-[13px] font-semibold tracking-[0.02em] text-[#0C0D10] transition-all hover:bg-[#F3BE63]"
+                    className="group inline-flex h-10 items-center gap-2 rounded-full bg-white px-5 text-[12.5px] font-semibold tracking-[0.02em] text-[#0C0D10] transition-all hover:bg-[#F3BE63] sm:h-11 sm:px-6 sm:text-[13px]"
                   >
                     {activeSlide.primaryCta.label}
                     <ArrowUpRight
@@ -173,7 +173,7 @@ const HeroCarousel = () => {
                   </Link>
                   <Link
                     to={activeSlide.secondaryCta.to}
-                    className="group inline-flex items-center gap-2 border-b border-white/40 pb-1 text-[13px] font-medium tracking-[0.02em] text-white/90 transition-colors hover:border-[#F3BE63] hover:text-[#F3BE63]"
+                    className="group inline-flex items-center gap-2 border-b border-white/40 pb-1 text-[12.5px] font-medium tracking-[0.02em] text-white/90 transition-colors hover:border-[#F3BE63] hover:text-[#F3BE63] sm:text-[13px]"
                   >
                     {activeSlide.secondaryCta.label}
                     <ArrowRight

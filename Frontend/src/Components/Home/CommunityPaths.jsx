@@ -39,7 +39,7 @@ const CommunityPaths = () => {
   return (
     <section
       aria-labelledby="community-paths-heading"
-      className="relative overflow-hidden border-b border-[#E3D8C6] bg-[#F0EAE0] py-20 lg:py-24"
+      className="relative overflow-hidden border-b border-[#E3D8C6] bg-[#F0EAE0] py-14 sm:py-20 lg:py-24"
     >
       {/* Subtle Blueprint Circle Accent */}
       <svg
@@ -93,7 +93,7 @@ const CommunityPaths = () => {
                   delay: idx * 0.08,
                   ease: [0.22, 1, 0.36, 1],
                 }}
-                className={`group relative flex min-h-[330px] flex-col justify-between overflow-hidden rounded-xl border p-8 transition-all duration-300 hover:-translate-y-1.5 sm:p-9 ${
+                className={`group relative flex min-h-0 flex-col justify-between overflow-hidden rounded-xl border p-6 transition-all duration-300 hover:-translate-y-1.5 sm:min-h-[330px] sm:p-9 ${
                   isDark
                     ? 'border-[#2B2A27] bg-[#121316] text-white shadow-[0_28px_60px_rgba(14,15,18,0.22)]'
                     : 'border-[#E6DAC4] bg-white text-[#141416] shadow-[0_14px_38px_rgba(20,18,14,0.05)] hover:border-[#D9A249] hover:shadow-[0_24px_52px_rgba(20,18,14,0.1)]'
@@ -112,7 +112,7 @@ const CommunityPaths = () => {
                 {/* Giant Watermark Number */}
                 <span
                   aria-hidden="true"
-                  className={`pointer-events-none absolute -right-2 -top-4 select-none text-[112px] font-extrabold leading-none tracking-[-0.06em] transition-transform duration-500 group-hover:translate-y-1 ${
+                  className={`pointer-events-none absolute -right-2 -top-3 select-none text-[82px] font-extrabold leading-none tracking-[-0.06em] transition-transform duration-500 group-hover:translate-y-1 sm:-top-4 sm:text-[112px] ${
                     isDark ? 'text-white/[0.045]' : 'text-[#B37927]/[0.06]'
                   }`}
                 >

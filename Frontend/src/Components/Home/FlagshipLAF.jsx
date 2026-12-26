@@ -45,7 +45,7 @@ const FlagshipLAF = () => {
     <section
       id="laf"
       aria-labelledby="laf-heading"
-      className="relative overflow-hidden bg-[#101114] pt-16 text-white lg:pt-20"
+      className="relative overflow-hidden bg-[#101114] pt-14 text-white sm:pt-16 lg:pt-20"
     >
       {/* Flowing Gold Topographic Contour Lines — Top Left */}
       <svg
@@ -181,10 +181,10 @@ const FlagshipLAF = () => {
               building-industry partners together.
             </p>
 
-            <div className="mt-8 flex flex-wrap items-center gap-4">
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
               <Link
                 to="/events#laf"
-                className="group inline-flex h-[48px] items-center gap-2.5 rounded-[4px] bg-gradient-to-r from-[#F4C46A] to-[#DF9E3C] px-7 text-[12.5px] font-extrabold uppercase tracking-[0.08em] text-[#141416] shadow-[0_10px_28px_rgba(229,169,76,0.22)] transition-all hover:brightness-105"
+                className="group inline-flex h-[48px] w-full items-center justify-center gap-2.5 rounded-[4px] bg-gradient-to-r from-[#F4C46A] to-[#DF9E3C] px-7 text-[12.5px] font-extrabold uppercase tracking-[0.08em] text-[#141416] shadow-[0_10px_28px_rgba(229,169,76,0.22)] transition-all hover:brightness-105 sm:w-auto"
               >
                 Register Now
                 <ArrowRight
@@ -194,7 +194,7 @@ const FlagshipLAF = () => {
               </Link>
               <Link
                 to="/events"
-                className="inline-flex h-[48px] items-center justify-center rounded-[4px] border border-[#E5A94C]/45 bg-[#101114]/60 px-7 text-[12.5px] font-bold uppercase tracking-[0.08em] text-white backdrop-blur-sm transition-colors hover:border-[#F3BE63] hover:text-[#F3BE63]"
+                className="inline-flex h-[48px] w-full items-center justify-center rounded-[4px] border border-[#E5A94C]/45 bg-[#101114]/60 px-7 text-[12.5px] font-bold uppercase tracking-[0.08em] text-white backdrop-blur-sm transition-colors hover:border-[#F3BE63] hover:text-[#F3BE63] sm:w-auto"
               >
                 See Past Events
               </Link>
@@ -209,7 +209,7 @@ const FlagshipLAF = () => {
             transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
             className="lg:col-span-6 lg:col-start-7 xl:col-span-6 xl:col-start-7"
           >
-            <div className="relative overflow-hidden rounded-xl border border-[#E6DAC2] bg-[#FAF6EE] p-7 text-[#141416] shadow-[0_30px_70px_rgba(0,0,0,0.45)] sm:p-9">
+            <div className="relative overflow-hidden rounded-xl border border-[#E6DAC2] bg-[#FAF6EE] p-5 text-[#141416] shadow-[0_30px_70px_rgba(0,0,0,0.45)] sm:p-9">
               {/* Top Metallic Gold Accent Line */}
               <span
                 aria-hidden="true"

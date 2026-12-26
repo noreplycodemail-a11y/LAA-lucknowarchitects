@@ -79,7 +79,7 @@ const GalleryAwards = () => {
   return (
     <section
       aria-labelledby="gallery-heading"
-      className="bg-[#FAF7F2] py-20 lg:py-24"
+      className="bg-[#FAF7F2] py-14 sm:py-20 lg:py-24"
     >
       <div className="mx-auto max-w-[1380px] px-5 lg:px-10">
         {/* Header */}
@@ -156,7 +156,7 @@ const GalleryAwards = () => {
               </button>
 
               {/* Minimal Museum Caption Strip Beneath Plate */}
-              <div className="mt-4 flex items-center justify-between gap-4 border-t border-[#F0E8D9] px-1 pt-3.5">
+              <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[#F0E8D9] px-1 pt-3.5">
                 <div className="min-w-0">
                   <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#B37927]">
                     Plate {featured.no} · {featured.tag} · {featured.year}
@@ -239,8 +239,8 @@ const GalleryAwards = () => {
           </div>
         </div>
 
-        {/* Bottom 5-Thumbnail Contact Sheet Strip */}
-        <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-5 sm:gap-4">
+        {/* Bottom 5-Thumbnail Contact Sheet Strip (swipeable on mobile) */}
+        <div className="mt-8 flex snap-x snap-mandatory gap-3 overflow-x-auto pb-2 [scrollbar-width:none] sm:grid sm:grid-cols-5 sm:gap-4 sm:overflow-visible sm:pb-0 [&::-webkit-scrollbar]:hidden">
           {RECENT_GALLERY.map((item, idx) => {
             const isActive = idx === activeIndex
             return (
@@ -249,7 +249,7 @@ const GalleryAwards = () => {
                 type="button"
                 onClick={() => setActiveIndex(idx)}
                 aria-label={`Preview ${item.title}`}
-                className={`group overflow-hidden border bg-white p-1.5 text-left transition-all duration-200 ${
+                className={`group w-[44%] shrink-0 snap-start overflow-hidden border bg-white p-1.5 text-left transition-all duration-200 sm:w-auto sm:shrink ${
                   isActive
                     ? 'border-[#D99B38] shadow-[0_8px_22px_rgba(20,18,14,0.1)]'
                     : 'border-[#E6DAC4] opacity-75 hover:opacity-100 hover:border-[#C8923E]'

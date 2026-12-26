@@ -53,7 +53,7 @@ const LeadershipSection = () => {
   return (
     <section
       aria-labelledby="leadership-heading"
-      className="relative overflow-hidden bg-white py-20 lg:py-24"
+      className="relative overflow-hidden bg-white py-14 sm:py-20 lg:py-24"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >
@@ -99,7 +99,7 @@ const LeadershipSection = () => {
 
         {/* Carousel Controls Strip */}
         <div className="mt-9 flex items-center justify-between border-t border-[#EAE4D9] pt-6">
-          <div className="flex items-center gap-2" aria-label="Carousel position">
+          <div className="flex items-center gap-1.5 sm:gap-2" aria-label="Carousel position">
             {LEADERSHIP_TEAM.map((m, idx) => (
               <button
                 key={m.name}
@@ -116,8 +116,8 @@ const LeadershipSection = () => {
                 <span
                   className={`block h-[2.5px] transition-all duration-300 ${
                     activeDot === idx
-                      ? 'w-9 bg-[#141416]'
-                      : 'w-5 bg-[#DFD7C8] hover:bg-[#C8923E]'
+                      ? 'w-7 bg-[#141416] sm:w-9'
+                      : 'w-3.5 bg-[#DFD7C8] hover:bg-[#C8923E] sm:w-5'
                   }`}
                 />
               </button>
