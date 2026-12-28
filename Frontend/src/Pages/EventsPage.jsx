@@ -1,20 +1,22 @@
-import PageBanner from '../Layout/PageBanner'
-import LafFeature from '../Components/Events/LafFeature'
-import EventsFilterGrid from '../Components/Events/EventsFilterGrid'
-import { MEDIA } from '../data/siteData'
+import EventsVideoHero from '../Components/Events/EventsVideoHero'
+import FlagshipLAF from '../Components/Home/FlagshipLAF'
+import PastEventsGrid from '../Components/Events/PastEventsGrid'
+import JoinCTASection from '../Components/Home/JoinCTASection'
+import MotionReveal from '../Layout/MotionReveal'
 
 const EventsPage = () => {
   return (
     <>
-      <PageBanner
-        eyebrow="Calendar & LAF"
-        title="Events, Festivals &"
-        accent="Sessions"
-        description="Explore the Lucknow Architecture Festival (LAF 3.0), knowledge sessions, heritage walks, exhibitions, and annual community tournaments."
-        image={MEDIA.heroFestival}
-      />
-      <LafFeature />
-      <EventsFilterGrid />
+      <EventsVideoHero />
+      <MotionReveal>
+        <PastEventsGrid />
+      </MotionReveal>
+      <MotionReveal>
+        <FlagshipLAF />
+      </MotionReveal>
+      <MotionReveal>
+        <JoinCTASection />
+      </MotionReveal>
     </>
   )
 }

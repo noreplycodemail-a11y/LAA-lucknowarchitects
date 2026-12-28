@@ -1,22 +1,25 @@
+import { useParams } from 'react-router-dom'
 import PageBanner from '../Layout/PageBanner'
-import OfficeBearers from '../Components/Team/OfficeBearers'
-import ExecutiveCouncil from '../Components/Team/ExecutiveCouncil'
-import CommitteesDirectory from '../Components/Team/CommitteesDirectory'
-import { MEDIA } from '../data/siteData'
+import TeamDirectoryView from '../Components/Team/TeamDirectoryView'
+import JoinCTASection from '../Components/Home/JoinCTASection'
+import { TEAM_CATEGORIES } from '../data/teamData'
+import aboutBanner from '../assets/about/about-banner.png'
 
 const TeamPage = () => {
+  const { slug } = useParams()
+  const activeCategory =
+    TEAM_CATEGORIES.find((c) => c.slug === slug) || TEAM_CATEGORIES[0]
+
   return (
     <>
       <PageBanner
-        eyebrow="Team LAA"
-        title="Leadership, Council &"
-        accent="Committees"
-        description="Meet the elected office bearers, executive committee members, Intellect Council mentors, and 14 specialized functional committees."
-        image={MEDIA.heroAwards}
+        eyebrow={`Team LAA · ${activeCategory.group}`}
+        title={activeCategory.title}
+        breadcrumb={activeCategory.title}
+        image={aboutBanner}
       />
-      <OfficeBearers />
-      <ExecutiveCouncil />
-      <CommitteesDirectory />
+      <TeamDirectoryView key={activeCategory.slug} category={activeCategory} />
+      <JoinCTASection />
     </>
   )
 }

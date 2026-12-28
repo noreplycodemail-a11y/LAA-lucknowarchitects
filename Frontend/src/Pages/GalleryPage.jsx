@@ -1,20 +1,22 @@
 import PageBanner from '../Layout/PageBanner'
 import GalleryArchive from '../Components/Gallery/GalleryArchive'
 import AwardsShowcase from '../Components/Gallery/AwardsShowcase'
-import { MEDIA } from '../data/siteData'
+import JoinCTASection from '../Components/Home/JoinCTASection'
+import aboutBanner from '../assets/about/about-banner.png'
 
 const GalleryPage = () => {
   return (
     <>
       <PageBanner
-        eyebrow="Visual Archive"
+        eyebrow="Visual Archive · 2020 – 2026"
         title="Gallery &"
         accent="Awards"
-        description="A curated showcase of award-winning architecture, exhibition photography, heritage studies, and milestone gatherings from across Lucknow."
-        image={MEDIA.courtyardProject}
+        breadcrumb="Gallery & Awards"
+        image={aboutBanner}
       />
       <GalleryArchive />
       <AwardsShowcase />
+      <JoinCTASection />
     </>
   )
 }

@@ -7,15 +7,38 @@ import {
   useSpring,
 } from 'framer-motion'
 import {
+  ArrowRight,
+  ArrowUpRight,
   ChevronDown,
   Mail,
   MapPin,
   Menu,
   Phone,
   X,
-  ArrowUpRight,
 } from 'lucide-react'
 import LogoMark from './LogoMark'
+
+const TEAM_LEADERSHIP = [
+  { label: 'Office Bearers', to: '/team/office-bearers' },
+  { label: 'Executive Members', to: '/team/executive-members' },
+  { label: 'Intellect Council', to: '/team/intellect-council' },
+]
+
+const TEAM_COMMITTEES = [
+  { label: 'Academic Committee', to: '/team/academic-committee' },
+  { label: 'Cultural & Exhibition', to: '/team/cultural-exhibition' },
+  { label: 'Editorial, Publication & Graphics', to: '/team/editorial-publication-graphics' },
+  { label: 'Govt. Interaction & Professional Practice', to: '/team/govt-interaction-professional-practice' },
+  { label: 'Edu-Formation', to: '/team/edu-formation' },
+  { label: 'Event Management', to: '/team/event-management' },
+  { label: 'Legal', to: '/team/legal' },
+  { label: 'LSR (LAA Social)', to: '/team/lsr' },
+  { label: 'Sports', to: '/team/sports' },
+  { label: 'Membership & Directory', to: '/team/membership-directory' },
+  { label: 'Spouse', to: '/team/spouse' },
+  { label: 'Hospitality & Welfare', to: '/team/hospitality-welfare' },
+  { label: 'Protocol & Media', to: '/team/protocol-media' },
+]
 
 const NAV_ITEMS = [
   { label: 'Home', to: '/', end: true },
@@ -23,11 +46,10 @@ const NAV_ITEMS = [
   {
     label: 'Team LAA',
     to: '/team',
-    children: [
-      { label: 'Office Bearers', to: '/team#office-bearers', desc: 'President, Secretary & Executive Leads' },
-      { label: 'Executive Members', to: '/team#executive', desc: 'Elected architectural practitioners' },
-      { label: 'Intellect Council', to: '/team#council', desc: 'Senior guiding architects & mentors' },
-      { label: 'Committees', to: '/team#committees', desc: '14 specialized working committees' },
+    mega: true,
+    groups: [
+      { title: 'Leadership', items: TEAM_LEADERSHIP },
+      { title: 'Committees', items: TEAM_COMMITTEES },
     ],
   },
   { label: 'Events', to: '/events' },
@@ -36,9 +58,9 @@ const NAV_ITEMS = [
     label: 'Join LAA',
     to: '/join',
     children: [
-      { label: 'Become a Member', to: '/join', desc: 'Apply for LAA fellowship & access' },
-      { label: 'Membership Benefits', to: '/join#benefits', desc: 'Networking, LAF priority & advocacy' },
-      { label: 'Member Directory', to: '/join#directory', desc: 'Verified architects across Lucknow' },
+      { label: 'Architect Membership', to: '/join', desc: 'For practising architects & design professionals' },
+      { label: 'Corporate Club', to: '/join', desc: 'For built-environment firms & brands' },
+      { label: 'MITRA', to: '/contact', desc: 'Allied professionals & partner network' },
     ],
   },
   { label: 'Resources', to: '/resources' },
@@ -46,10 +68,12 @@ const NAV_ITEMS = [
   {
     label: 'Contact',
     to: '/contact',
+    alignEnd: true,
     children: [
-      { label: 'Get in Touch', to: '/contact', desc: 'Secretariat inquiries & assistance' },
-      { label: 'Office Location', to: '/contact#location', desc: '2/75A, Vibhuti Khand, Gomti Nagar' },
-      { label: 'Partner With Us', to: '/contact#partner', desc: 'LAF & industry sponsorships' },
+      { label: 'Get in Touch / Write to Us', to: '/contact', desc: 'Secretariat inquiries & assistance' },
+      { label: 'Grievances Redressal', to: '/contact', desc: 'Raise a concern with the association' },
+      { label: 'Find a Job / Internship', to: '/contact', desc: 'Explore career opportunities in Lucknow' },
+      { label: 'Offer a Job / Internship', to: '/contact', desc: 'Post studio openings for LAA members' },
     ],
   },
 ]
@@ -57,7 +81,7 @@ const NAV_ITEMS = [
 const SOCIAL_LINKS = [
   {
     name: 'Facebook',
-    href: 'https://www.facebook.com',
+    href: 'https://www.facebook.com/profile.php?id=61570185317035',
     icon: (
       <svg className="h-3.5 w-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
         <path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5Z" />
@@ -66,7 +90,7 @@ const SOCIAL_LINKS = [
   },
   {
     name: 'Instagram',
-    href: 'https://www.instagram.com',
+    href: 'https://www.instagram.com/lucknow_architects_association',
     icon: (
       <svg className="h-3.5 w-3.5 fill-none stroke-current" strokeWidth="2" viewBox="0 0 24 24" aria-hidden="true">
         <rect x="3" y="3" width="18" height="18" rx="5" />
@@ -77,7 +101,7 @@ const SOCIAL_LINKS = [
   },
   {
     name: 'LinkedIn',
-    href: 'https://www.linkedin.com',
+    href: 'https://www.linkedin.com/in/lucknow-architects-association-33523a342',
     icon: (
       <svg className="h-3.5 w-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
         <path d="M6.94 8.5H3.56V19.5H6.94V8.5ZM5.25 3.5C4.14 3.5 3.25 4.39 3.25 5.5C3.25 6.6 4.14 7.5 5.25 7.5C6.35 7.5 7.25 6.6 7.25 5.5C7.25 4.39 6.35 3.5 5.25 3.5ZM20.44 13.02C20.44 9.88 18.76 8.22 16.16 8.22C14.37 8.22 13.48 9.2 13.02 9.93V8.5H9.65C9.7 9.48 9.65 19.5 9.65 19.5H13.02V13.36C13.02 13.02 13.05 12.69 13.15 12.45C13.42 11.78 14.03 11.09 15.07 11.09C16.41 11.09 17.07 12.11 17.07 13.6V19.5H20.44V13.02Z" />
@@ -86,7 +110,7 @@ const SOCIAL_LINKS = [
   },
   {
     name: 'X',
-    href: 'https://x.com',
+    href: 'https://x.com/lucnowa',
     icon: (
       <svg className="h-3.5 w-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
         <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
@@ -154,7 +178,7 @@ const Header = () => {
         <div className="mx-auto flex h-10 max-w-[1440px] items-center justify-between gap-4 px-5 text-[12px] lg:px-10">
           <div className="flex min-w-0 items-center gap-4">
             <a
-              href="https://maps.google.com/?q=2/75A+Vibhuti+Khand+Gomti+Nagar+Lucknow+226010"
+              href="https://maps.app.goo.gl/iz3JYCS4HHrw6PXq9"
               target="_blank"
               rel="noreferrer"
               className="inline-flex min-w-0 items-center gap-2 transition-colors hover:text-[#F3BE63]"
@@ -210,7 +234,7 @@ const Header = () => {
         </div>
       </div>
 
-      {/* Main Navigation Bar — stays sticky at top with subtle Framer Motion scroll progress */}
+      {/* Main Navigation Bar — stays sticky at top with Framer Motion scroll progress */}
       <header className="sticky top-0 z-50 w-full">
         <div
           className={`relative w-full border-b transition-all duration-300 ${
@@ -244,15 +268,12 @@ const Header = () => {
             <nav aria-label="Primary" className="hidden min-w-0 flex-1 items-center justify-center xl:flex">
               <ul className="flex items-center gap-0.5 2xl:gap-1.5">
                 {NAV_ITEMS.map((item) => {
-                  const isChildActive = item.children?.some(
-                    (c) => location.pathname === c.to.split('#')[0]
-                  )
-                  const isActive =
-                    item.end
-                      ? location.pathname === item.to
-                      : location.pathname.startsWith(item.to) || isChildActive
+                  const hasMenu = Boolean(item.children || item.mega)
+                  const isActive = item.end
+                    ? location.pathname === item.to
+                    : location.pathname.startsWith(item.to)
 
-                  if (item.children) {
+                  if (hasMenu) {
                     const isOpen = openDropdown === item.label
                     return (
                       <li
@@ -295,38 +316,129 @@ const Header = () => {
                         </button>
 
                         <AnimatePresence>
-                          {isOpen && (
+                          {isOpen && item.mega ? (
+                            /* Team LAA 2-Group Architectural Mega Menu */
+                            <motion.div
+                              id={`dropdown-${item.label.replace(/\s+/g, '-')}`}
+                              initial={{ opacity: 0, y: 10, scale: 0.985 }}
+                              animate={{ opacity: 1, y: 0, scale: 1 }}
+                              exit={{ opacity: 0, y: 6, scale: 0.985 }}
+                              transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+                              className="absolute left-0 top-full pt-3"
+                            >
+                              <div className="w-[740px] overflow-hidden rounded-xl border border-[#E6DAC4] bg-white shadow-[0_28px_65px_rgba(14,15,18,0.16)]">
+                                {/* Top Metallic Gold Accent Rule */}
+                                <div
+                                  aria-hidden="true"
+                                  className="h-[3px] w-full bg-gradient-to-r from-[#D99B38] via-[#F4CA74] to-[#B87D24]"
+                                />
+
+                                <div className="grid grid-cols-12">
+                                  {/* Left Column: Leadership (Warm Parchment Tint) */}
+                                  <div className="col-span-4 border-r border-[#EAE1D0] bg-[#FAF7F2] p-6">
+                                    <p className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.2em] text-[#B37927]">
+                                      <span className="h-[1.5px] w-4 bg-[#D99B38]" aria-hidden="true" />
+                                      Leadership
+                                    </p>
+                                    <ul className="mt-4 space-y-1">
+                                      {TEAM_LEADERSHIP.map((sub) => (
+                                        <li key={sub.label}>
+                                          <Link
+                                            to={sub.to}
+                                            className="group flex items-center justify-between rounded-md px-3 py-2.5 text-[14px] font-semibold text-[#141416] transition-colors hover:bg-white hover:text-[#A8752A]"
+                                          >
+                                            <span>{sub.label}</span>
+                                            <ArrowRight
+                                              className="h-3.5 w-3.5 -translate-x-1 text-[#C8923E] opacity-0 transition-all group-hover:translate-x-0 group-hover:opacity-100"
+                                              aria-hidden="true"
+                                            />
+                                          </Link>
+                                        </li>
+                                      ))}
+                                    </ul>
+                                  </div>
+
+                                  {/* Right Column: Committees (2 crisp sub-columns) */}
+                                  <div className="col-span-8 p-6">
+                                    <p className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.2em] text-[#B37927]">
+                                      <span className="h-[1.5px] w-4 bg-[#D99B38]" aria-hidden="true" />
+                                      Committees
+                                    </p>
+                                    <ul className="mt-4 grid grid-cols-2 gap-x-4 gap-y-0.5">
+                                      {TEAM_COMMITTEES.map((sub) => (
+                                        <li key={sub.label}>
+                                          <Link
+                                            to={sub.to}
+                                            className="group flex items-start justify-between gap-2 rounded-md px-2.5 py-2 text-[13.5px] font-medium leading-snug text-[#2C2E35] transition-colors hover:bg-[#FAF7F2] hover:font-semibold hover:text-[#A8752A]"
+                                          >
+                                            <span>{sub.label}</span>
+                                            <ArrowUpRight
+                                              className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#C8923E] opacity-0 transition-opacity group-hover:opacity-100"
+                                              aria-hidden="true"
+                                            />
+                                          </Link>
+                                        </li>
+                                      ))}
+                                    </ul>
+                                  </div>
+                                </div>
+
+                                {/* Footer Strip Inside Mega Menu */}
+                                <div className="flex items-center justify-between border-t border-[#EAE1D0] bg-[#121316] px-6 py-3 text-[12px]">
+                                  <span className="text-white/65">
+                                    Office bearers, executive body &amp; 13 active committees
+                                  </span>
+                                  <Link
+                                    to="/team"
+                                    className="group inline-flex items-center gap-1.5 font-bold uppercase tracking-[0.12em] text-[#F3BE63] hover:text-white"
+                                  >
+                                    View All Team
+                                    <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                                  </Link>
+                                </div>
+                              </div>
+                            </motion.div>
+                          ) : isOpen ? (
+                            /* Standard Dropdown (Join LAA / Contact) */
                             <motion.div
                               id={`dropdown-${item.label.replace(/\s+/g, '-')}`}
                               initial={{ opacity: 0, y: 8, scale: 0.98 }}
                               animate={{ opacity: 1, y: 0, scale: 1 }}
                               exit={{ opacity: 0, y: 6, scale: 0.98 }}
                               transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
-                              className="absolute left-0 top-full pt-3"
+                              className={`absolute top-full pt-3 ${
+                                item.alignEnd ? 'right-0' : 'left-0'
+                              }`}
                             >
-                              <ul className="w-[270px] border border-[#E6DDD0] bg-white p-2 shadow-[0_20px_50px_rgba(14,15,18,0.12)]">
-                                {item.children.map((child) => (
-                                  <li key={child.label}>
-                                    <Link
-                                      to={child.to}
-                                      className="group block px-3.5 py-2.5 transition-colors hover:bg-[#FAF8F4]"
-                                    >
-                                      <span className="flex items-center justify-between text-[13px] font-semibold text-[#111216] group-hover:text-[#B87D24]">
-                                        {child.label}
-                                        <ArrowUpRight
-                                          className="h-3.5 w-3.5 opacity-0 transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100"
-                                          aria-hidden="true"
-                                        />
-                                      </span>
-                                      <span className="mt-0.5 block text-[11.5px] text-[#6A6E7A]">
-                                        {child.desc}
-                                      </span>
-                                    </Link>
-                                  </li>
-                                ))}
-                              </ul>
+                              <div className="w-[290px] overflow-hidden rounded-xl border border-[#E6DAC4] bg-white shadow-[0_24px_55px_rgba(14,15,18,0.14)]">
+                                <div
+                                  aria-hidden="true"
+                                  className="h-[2.5px] w-full bg-gradient-to-r from-[#D99B38] via-[#F4CA74] to-[#B87D24]"
+                                />
+                                <ul className="p-2">
+                                  {item.children.map((child) => (
+                                    <li key={child.label}>
+                                      <Link
+                                        to={child.to}
+                                        className="group block rounded-lg px-3.5 py-2.5 transition-colors hover:bg-[#FAF7F2]"
+                                      >
+                                        <span className="flex items-center justify-between gap-2 text-[13.5px] font-bold text-[#141416] group-hover:text-[#A8752A]">
+                                          {child.label}
+                                          <ArrowUpRight
+                                            className="h-3.5 w-3.5 shrink-0 text-[#C8923E] opacity-0 transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100"
+                                            aria-hidden="true"
+                                          />
+                                        </span>
+                                        <span className="mt-0.5 block text-[11.5px] text-[#6B6559]">
+                                          {child.desc}
+                                        </span>
+                                      </Link>
+                                    </li>
+                                  ))}
+                                </ul>
+                              </div>
                             </motion.div>
-                          )}
+                          ) : null}
                         </AnimatePresence>
                       </li>
                     )
@@ -425,7 +537,7 @@ const Header = () => {
                   <nav aria-label="Mobile Primary">
                     <ul className="divide-y divide-[#E6DDD0]/80">
                       {NAV_ITEMS.map((item) => {
-                        if (item.children) {
+                        if (item.mega || item.children) {
                           const expanded = mobileExpanded === item.label
                           return (
                             <li key={item.label}>
@@ -447,24 +559,48 @@ const Header = () => {
                               </button>
                               <AnimatePresence>
                                 {expanded && (
-                                  <motion.ul
+                                  <motion.div
                                     initial={{ opacity: 0, height: 0 }}
                                     animate={{ opacity: 1, height: 'auto' }}
                                     exit={{ opacity: 0, height: 0 }}
                                     transition={{ duration: 0.2 }}
-                                    className="mb-3 space-y-1 overflow-hidden border-l-2 border-[#E5A94C] pl-4"
+                                    className="mb-3 space-y-3 overflow-hidden border-l-2 border-[#E5A94C] pl-4"
                                   >
-                                    {item.children.map((child) => (
-                                      <li key={child.label}>
-                                        <Link
-                                          to={child.to}
-                                          className="block py-2 text-[14px] font-medium text-[#3A3E48] hover:text-[#B87D24]"
-                                        >
-                                          {child.label}
-                                        </Link>
-                                      </li>
-                                    ))}
-                                  </motion.ul>
+                                    {item.mega ? (
+                                      item.groups.map((grp) => (
+                                        <div key={grp.title}>
+                                          <p className="py-1 text-[10.5px] font-bold uppercase tracking-[0.18em] text-[#B37927]">
+                                            {grp.title}
+                                          </p>
+                                          <ul className="space-y-0.5">
+                                            {grp.items.map((sub) => (
+                                              <li key={sub.label}>
+                                                <Link
+                                                  to={sub.to}
+                                                  className="block py-1.5 text-[13.5px] font-medium text-[#3A3E48] hover:text-[#B87D24]"
+                                                >
+                                                  {sub.label}
+                                                </Link>
+                                              </li>
+                                            ))}
+                                          </ul>
+                                        </div>
+                                      ))
+                                    ) : (
+                                      <ul className="space-y-0.5">
+                                        {item.children.map((child) => (
+                                          <li key={child.label}>
+                                            <Link
+                                              to={child.to}
+                                              className="block py-2 text-[14px] font-medium text-[#3A3E48] hover:text-[#B87D24]"
+                                            >
+                                              {child.label}
+                                            </Link>
+                                          </li>
+                                        ))}
+                                      </ul>
+                                    )}
+                                  </motion.div>
                                 )}
                               </AnimatePresence>
                             </li>

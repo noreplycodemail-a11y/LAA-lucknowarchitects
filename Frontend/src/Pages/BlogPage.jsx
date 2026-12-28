@@ -1,8 +1,8 @@
 import { useState } from 'react'
 import PageBanner from '../Layout/PageBanner'
-import FeaturedArticle from '../Components/Blog/FeaturedArticle'
 import ArticlesGrid from '../Components/Blog/ArticlesGrid'
-import { MEDIA } from '../data/siteData'
+import JoinCTASection from '../Components/Home/JoinCTASection'
+import aboutBanner from '../assets/about/about-banner.png'
 
 const BlogPage = () => {
   const [activeArticle, setActiveArticle] = useState(null)
@@ -10,17 +10,17 @@ const BlogPage = () => {
   return (
     <>
       <PageBanner
-        eyebrow="Editorial Dispatch"
+        eyebrow="Ideas, Insights & Perspectives"
         title="Blog &"
-        accent="Journal"
-        description="Essays, interviews, conservation notes, and urbanism perspectives contributed by Lucknow’s architects, thinkers, and educators."
-        image={MEDIA.courtyardProject}
+        accent="Articles"
+        breadcrumb="Blog & Articles"
+        image={aboutBanner}
       />
-      <FeaturedArticle onRead={setActiveArticle} />
       <ArticlesGrid
         activeArticle={activeArticle}
         setActiveArticle={setActiveArticle}
       />
+      <JoinCTASection />
     </>
   )
 }
