@@ -5,10 +5,10 @@ import AboutPage from '../Pages/AboutPage'
 import TeamPage from '../Pages/TeamPage'
 import EventsPage from '../Pages/EventsPage'
 import GalleryPage from '../Pages/GalleryPage'
-import JoinPage from '../Pages/JoinPage'
-import ResourcesPage from '../Pages/ResourcesPage'
+// import JoinPage from '../Pages/JoinPage'
+// import ResourcesPage from '../Pages/ResourcesPage'
 import BlogPage from '../Pages/BlogPage'
-import ContactPage from '../Pages/ContactPage'
+// import ContactPage from '../Pages/ContactPage'
 import NotFoundPage from '../Pages/NotFoundPage'
 
 const MainRoute = () => {
@@ -22,10 +22,10 @@ const MainRoute = () => {
           <Route path="/team/:slug" element={<TeamPage />} />
           <Route path="/events" element={<EventsPage />} />
           <Route path="/gallery" element={<GalleryPage />} />
-          <Route path="/join" element={<JoinPage />} />
-          <Route path="/resources" element={<ResourcesPage />} />
+          {/* <Route path="/join" element={<JoinPage />} /> */}
+          {/* <Route path="/resources" element={<ResourcesPage />} /> */}
           <Route path="/blog" element={<BlogPage />} />
-          <Route path="/contact" element={<ContactPage />} />
+          {/* <Route path="/contact" element={<ContactPage />} /> */}
           <Route path="*" element={<NotFoundPage />} />
         </Route>
       </Routes>

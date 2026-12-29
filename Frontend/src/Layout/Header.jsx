@@ -54,28 +54,28 @@ const NAV_ITEMS = [
   },
   { label: 'Events', to: '/events' },
   { label: 'Gallery & Awards', to: '/gallery' },
-  {
-    label: 'Join LAA',
-    to: '/join',
-    children: [
-      { label: 'Architect Membership', to: '/join', desc: 'For practising architects & design professionals' },
-      { label: 'Corporate Club', to: '/join', desc: 'For built-environment firms & brands' },
-      { label: 'MITRA', to: '/contact', desc: 'Allied professionals & partner network' },
-    ],
-  },
-  { label: 'Resources', to: '/resources' },
+  // {
+  //   label: 'Join LAA',
+  //   to: '/join',
+  //   children: [
+  //     { label: 'Architect Membership', to: '/join', desc: 'For practising architects & design professionals' },
+  //     { label: 'Corporate Club', to: '/join', desc: 'For built-environment firms & brands' },
+  //     { label: 'MITRA', to: '/contact', desc: 'Allied professionals & partner network' },
+  //   ],
+  // },
+  // { label: 'Resources', to: '/resources' },
   { label: 'Blog', to: '/blog' },
-  {
-    label: 'Contact',
-    to: '/contact',
-    alignEnd: true,
-    children: [
-      { label: 'Get in Touch / Write to Us', to: '/contact', desc: 'Secretariat inquiries & assistance' },
-      { label: 'Grievances Redressal', to: '/contact', desc: 'Raise a concern with the association' },
-      { label: 'Find a Job / Internship', to: '/contact', desc: 'Explore career opportunities in Lucknow' },
-      { label: 'Offer a Job / Internship', to: '/contact', desc: 'Post studio openings for LAA members' },
-    ],
-  },
+  // {
+  //   label: 'Contact',
+  //   to: '/contact',
+  //   alignEnd: true,
+  //   children: [
+  //     { label: 'Get in Touch / Write to Us', to: '/contact', desc: 'Secretariat inquiries & assistance' },
+  //     { label: 'Grievances Redressal', to: '/contact', desc: 'Raise a concern with the association' },
+  //     { label: 'Find a Job / Internship', to: '/contact', desc: 'Explore career opportunities in Lucknow' },
+  //     { label: 'Offer a Job / Internship', to: '/contact', desc: 'Post studio openings for LAA members' },
+  //   ],
+  // },
 ]
 
 const SOCIAL_LINKS = [
