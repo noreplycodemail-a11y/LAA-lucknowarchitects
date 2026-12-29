@@ -1,20 +1,18 @@
 import PageBanner from '../Layout/PageBanner'
-import ContactChannels from '../Components/Contact/ContactChannels'
-import InquiryForm from '../Components/Contact/InquiryForm'
-import { MEDIA } from '../data/siteData'
+import ContactUsForm from '../Components/Contact/ContactUsForm'
+import aboutBanner from '../assets/about/about-banner.png'
 
 const ContactPage = () => {
   return (
     <>
       <PageBanner
-        eyebrow="Secretariat"
-        title="Contact &"
-        accent="Partnerships"
-        description="Reach the Lucknow Architects Association office at 2/75A, Vibhuti Khand, Gomti Nagar, Lucknow-226010 for inquiries, memberships, and sponsorships."
-        image={MEDIA.heroAwards}
+        eyebrow="Contact LAA"
+        title="Contact"
+        accent="Us"
+        breadcrumb="Contact Us"
+        image={aboutBanner}
       />
-      <ContactChannels />
-      <InquiryForm />
+      <ContactUsForm />
     </>
   )
 }

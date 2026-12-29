@@ -1,20 +1,21 @@
 import PageBanner from '../Layout/PageBanner'
 import ResourcesLibrary from '../Components/Resources/ResourcesLibrary'
 import FaqAccordion from '../Components/Resources/FaqAccordion'
-import { MEDIA } from '../data/siteData'
+import JoinCTASection from '../Components/Home/JoinCTASection'
+import aboutBanner from '../assets/about/about-banner.png'
 
 const ResourcesPage = () => {
   return (
     <>
       <PageBanner
-        eyebrow="Library & Bylaws"
-        title="Architectural"
-        accent="Resources"
-        description="Reference documents, constitution & bylaws, municipal notices, SCR planning briefs, and practice templates curated for members."
-        image={MEDIA.heroHeritage}
+        eyebrow="Acts, By Laws & Links"
+        title="Resources"
+        breadcrumb="Resources"
+        image={aboutBanner}
       />
       <ResourcesLibrary />
       <FaqAccordion />
+      <JoinCTASection />
     </>
   )
 }

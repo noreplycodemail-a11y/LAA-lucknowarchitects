@@ -14,10 +14,10 @@ const QUICK_LINKS = [
 
 const COMMUNITY_LINKS = [
   { label: 'Become a Member', to: '/join' },
-  { label: 'Membership Benefits', to: '/join#benefits' },
-  { label: 'Member Directory', to: '/join#directory' },
-  { label: 'Lucknow Architecture Festival', to: '/events#laf' },
-  { label: 'Partner & Sponsor', to: '/contact#partner' },
+  { label: 'Membership Benefits', to: '/join' },
+  { label: 'Member Directory', to: '/join/members-list' },
+  { label: 'Lucknow Architecture Festival', to: '/events' },
+  { label: 'Corporate Club & Partners', to: '/join/corporate-club' },
   { label: 'Contact Secretariat', to: '/contact' },
 ]
 

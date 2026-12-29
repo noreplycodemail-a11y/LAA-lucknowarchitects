@@ -20,7 +20,7 @@ const PATHS = [
     description:
       'For firms and businesses from the built-environment ecosystem who wish to associate with LAA.',
     cta: 'Explore Club',
-    to: '/join#benefits',
+    to: '/join/corporate-club',
     featured: true,
   },
   {
@@ -30,7 +30,7 @@ const PATHS = [
     description:
       'A friendly network of partners and allied professionals who support and grow with the association.',
     cta: 'Meet MITRA',
-    to: '/contact#partner',
+    to: '/join/mitra',
     featured: false,
   },
 ]

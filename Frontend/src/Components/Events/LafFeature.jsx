@@ -39,13 +39,15 @@ const LafFeature = () => {
               </span>
             </div>
             <div className="mt-7 flex flex-wrap gap-4">
-              <Link
-                to="/contact#partner"
+              <a
+                href="https://lucknowarchitecturefestival.in/register"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="group inline-flex min-h-[48px] items-center gap-2 bg-[#E5A94C] px-6 text-[13px] font-extrabold uppercase tracking-[0.06em] text-[#0E0F12] transition-colors hover:bg-[#F3BE63]"
               >
                 Register / Partner
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
-              </Link>
+              </a>
             </div>
           </div>
 

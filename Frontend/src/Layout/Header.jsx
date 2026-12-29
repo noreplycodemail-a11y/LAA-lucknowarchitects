@@ -59,8 +59,8 @@ const NAV_ITEMS = [
     to: '/join',
     children: [
       { label: 'Architect Membership', to: '/join', desc: 'For practising architects & design professionals' },
-      { label: 'Corporate Club', to: '/join', desc: 'For built-environment firms & brands' },
-      { label: 'MITRA', to: '/contact', desc: 'Allied professionals & partner network' },
+      { label: 'Corporate Club', to: '/join/corporate-club', desc: 'For built-environment firms & brands' },
+      { label: 'MITRA', to: '/join/mitra', desc: 'Allied professionals & partner network' },
     ],
   },
   { label: 'Resources', to: '/resources' },
@@ -71,9 +71,9 @@ const NAV_ITEMS = [
     alignEnd: true,
     children: [
       { label: 'Get in Touch / Write to Us', to: '/contact', desc: 'Secretariat inquiries & assistance' },
-      { label: 'Grievances Redressal', to: '/contact', desc: 'Raise a concern with the association' },
-      { label: 'Find a Job / Internship', to: '/contact', desc: 'Explore career opportunities in Lucknow' },
-      { label: 'Offer a Job / Internship', to: '/contact', desc: 'Post studio openings for LAA members' },
+      { label: 'Grievances Redressal', to: '/contact/grievances', desc: 'Raise a concern with the association' },
+      { label: 'Find a Job / Internship', to: '/contact/find-job', desc: 'Explore career opportunities in Lucknow' },
+      { label: 'Offer a Job / Internship', to: '/contact/offer-job', desc: 'Post studio openings for LAA members' },
     ],
   },
 ]
@@ -479,28 +479,47 @@ const Header = () => {
 
             {/* Right Slanted CTA Button + Mobile Trigger */}
             <div className="flex shrink-0 items-center gap-3 pr-2">
-              <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }} className="ml-2 mr-1">
-                <Link
-                  to="/join"
-                  className="group relative hidden h-[44px] items-center justify-center px-6 sm:inline-flex 2xl:h-[46px] 2xl:px-7"
-                >
-                  <span
-                    className="pointer-events-none absolute inset-0 -skew-x-[16deg] bg-[#D99B38]"
-                    aria-hidden="true"
-                  />
-                  <span
-                    className="pointer-events-none absolute inset-y-0 left-[5px] right-[5px] -skew-x-[16deg] bg-[#222224] transition-colors duration-200 group-hover:bg-[#141416]"
-                    aria-hidden="true"
-                  />
-                  <span className="relative z-10 inline-flex items-center gap-1.5 whitespace-nowrap text-[13px] font-bold tracking-[0.01em] text-white 2xl:gap-2 2xl:text-[14px]">
-                    Become a Member
-                    <ArrowUpRight
-                      className="h-4 w-4 text-[#E5A94C] transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                      aria-hidden="true"
-                    />
-                  </span>
-                </Link>
-              </motion.div>
+              {(() => {
+                const isMemberActive =
+                  location.pathname === '/join' ||
+                  location.pathname === '/join/architect-membership'
+                return (
+                  <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }} className="ml-2 mr-1">
+                    <Link
+                      to="/join"
+                      className="group relative hidden h-[44px] items-center justify-center px-6 sm:inline-flex 2xl:h-[46px] 2xl:px-7"
+                    >
+                      <span
+                        className={`pointer-events-none absolute inset-0 -skew-x-[16deg] transition-colors duration-200 ${
+                          isMemberActive ? 'bg-[#141416]' : 'bg-[#D99B38]'
+                        }`}
+                        aria-hidden="true"
+                      />
+                      <span
+                        className={`pointer-events-none absolute inset-y-0 left-[5px] right-[5px] -skew-x-[16deg] transition-colors duration-200 ${
+                          isMemberActive
+                            ? 'bg-gradient-to-r from-[#E5A94C] to-[#F3BE63]'
+                            : 'bg-[#222224] group-hover:bg-[#141416]'
+                        }`}
+                        aria-hidden="true"
+                      />
+                      <span
+                        className={`relative z-10 inline-flex items-center gap-1.5 whitespace-nowrap text-[13px] font-bold tracking-[0.01em] 2xl:gap-2 2xl:text-[14px] ${
+                          isMemberActive ? 'text-[#141416]' : 'text-white'
+                        }`}
+                      >
+                        Become a Member
+                        <ArrowUpRight
+                          className={`h-4 w-4 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 ${
+                            isMemberActive ? 'text-[#141416]' : 'text-[#E5A94C]'
+                          }`}
+                          aria-hidden="true"
+                        />
+                      </span>
+                    </Link>
+                  </motion.div>
+                )
+              })()}
 
               <button
                 type="button"

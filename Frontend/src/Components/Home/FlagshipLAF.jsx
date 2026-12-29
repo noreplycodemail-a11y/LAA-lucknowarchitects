@@ -182,8 +182,10 @@ const FlagshipLAF = () => {
             </p>
 
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
-              <Link
-                to="/events#laf"
+              <a
+                href="https://lucknowarchitecturefestival.in/register"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="group inline-flex h-[48px] w-full items-center justify-center gap-2.5 rounded-[4px] bg-gradient-to-r from-[#F4C46A] to-[#DF9E3C] px-7 text-[12.5px] font-extrabold uppercase tracking-[0.08em] text-[#141416] shadow-[0_10px_28px_rgba(229,169,76,0.22)] transition-all hover:brightness-105 sm:w-auto"
               >
                 Register Now
@@ -191,7 +193,7 @@ const FlagshipLAF = () => {
                   className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
                   aria-hidden="true"
                 />
-              </Link>
+              </a>
               <Link
                 to="/events"
                 className="inline-flex h-[48px] w-full items-center justify-center rounded-[4px] border border-[#E5A94C]/45 bg-[#101114]/60 px-7 text-[12.5px] font-bold uppercase tracking-[0.08em] text-white backdrop-blur-sm transition-colors hover:border-[#F3BE63] hover:text-[#F3BE63] sm:w-auto"
