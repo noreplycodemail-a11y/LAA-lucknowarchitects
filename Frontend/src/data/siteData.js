@@ -220,20 +220,20 @@ export const EVENTS_DATA = [
 
 export const LEADERSHIP_TEAM = [
   {
+    name: 'Ar. Prashant Pal Singh',
+    role: 'Immediate Past President',
+    tenure: 'Advisory',
+    initials: 'PS',
+    photo: prashantPhoto,
+    focus: 'Continuity, LAF Legacy & Policy Dialogues',
+  },
+  {
     name: 'Ar. Repunjay Patel',
     role: 'President',
     tenure: 'Office Bearer',
     initials: 'RP',
     photo: repunjayPhoto,
     focus: 'Strategic Vision & Institutional Growth',
-  },
-  {
-    name: 'Ar. Ashutosh Verma',
-    role: 'General Secretary',
-    tenure: 'Office Bearer',
-    initials: 'AV',
-    photo: ashutoshPhoto,
-    focus: 'Governance, Secretariat & Member Affairs',
   },
   {
     name: 'Ar. Avinash Ghai',
@@ -244,12 +244,12 @@ export const LEADERSHIP_TEAM = [
     focus: 'Programs, Outreach & Partnerships',
   },
   {
-    name: 'Ar. Naveen Singh',
-    role: 'Treasurer',
+    name: 'Ar. Ashutosh Verma',
+    role: 'General Secretary',
     tenure: 'Office Bearer',
-    initials: 'NS',
-    photo: naveenPhoto,
-    focus: 'Finance, Stewardship & Operations',
+    initials: 'AV',
+    photo: ashutoshPhoto,
+    focus: 'Governance, Secretariat & Member Affairs',
   },
   {
     name: 'Ar. Rahul Jadon',
@@ -268,12 +268,12 @@ export const LEADERSHIP_TEAM = [
     focus: 'Coordination, Directory & Records',
   },
   {
-    name: 'Ar. Prashant Pal Singh',
-    role: 'Immediate Past President',
-    tenure: 'Advisory',
-    initials: 'PS',
-    photo: prashantPhoto,
-    focus: 'Continuity, LAF Legacy & Policy Dialogues',
+    name: 'Ar. Naveen Singh',
+    role: 'Treasurer',
+    tenure: 'Office Bearer',
+    initials: 'NS',
+    photo: naveenPhoto,
+    focus: 'Finance, Stewardship & Operations',
   },
 ]
 

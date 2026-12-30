@@ -3,13 +3,13 @@ import { motion } from 'framer-motion'
 import { Phone, Search } from 'lucide-react'
 
 const LEADERSHIP_ROSTER = [
+  { name: 'Ar. Prashant Pal Singh', designation: 'Immediate Past President', phone: '9838805222', group: 'Office Bearers' },
   { name: 'Ar. Repunjay Patel', designation: 'President', phone: '9919828111', group: 'Office Bearers' },
   { name: 'Ar. Avinash Ghai', designation: 'Vice President', phone: '9335768466', group: 'Office Bearers' },
   { name: 'Ar. Ashutosh Verma', designation: 'General Secretary', phone: '8299092944', group: 'Office Bearers' },
-  { name: 'Ar. Pushpendra Kumar', designation: 'Joint Secretary', phone: '9140020320', group: 'Office Bearers' },
   { name: 'Ar. Rahul Jadon', designation: 'Joint Secretary', phone: '8700118385', group: 'Office Bearers' },
+  { name: 'Ar. Pushpendra Kumar', designation: 'Joint Secretary', phone: '9140020320', group: 'Office Bearers' },
   { name: 'Ar. Naveen Singh', designation: 'Treasurer', phone: '', group: 'Office Bearers' },
-  { name: 'Ar. Prashant Pal Singh', designation: 'Immediate Past President', phone: '9838805222', group: 'Office Bearers' },
   { name: 'Ar. Gopal Tripathi', designation: 'Executive Member', phone: '', group: 'Executive Members' },
   { name: 'Ar. Anshu Singh', designation: 'Executive Member', phone: '9628460460', group: 'Executive Members' },
   { name: 'Ar. Umesh Kumar Gupta', designation: 'Executive Member', phone: '', group: 'Executive Members' },
@@ -125,19 +125,19 @@ const LeadershipTable = () => {
           />
 
           <div className="overflow-x-auto">
-            <table className="w-full min-w-[600px] border-collapse text-left">
+            <table className="w-full min-w-[600px] border-collapse text-center">
               <thead>
                 <tr className="border-b border-[#E6DAC4] bg-[#121316] text-[11px] font-bold uppercase tracking-[0.18em] text-[#F3BE63]">
-                  <th scope="col" className="w-16 px-6 py-4">
+                  <th scope="col" className="w-20 px-6 py-4 text-center">
                     No.
                   </th>
-                  <th scope="col" className="px-6 py-4">
+                  <th scope="col" className="px-6 py-4 text-center">
                     Name
                   </th>
-                  <th scope="col" className="px-6 py-4">
+                  <th scope="col" className="px-6 py-4 text-center">
                     Designation
                   </th>
-                  <th scope="col" className="px-6 py-4 text-right">
+                  <th scope="col" className="px-6 py-4 text-center">
                     Contact Number
                   </th>
                 </tr>
@@ -150,15 +150,15 @@ const LeadershipTable = () => {
                       key={leader.name}
                       className="group transition-colors hover:bg-[#FAF7F2]"
                     >
-                      <td className="px-6 py-4 text-[12px] font-bold tracking-[0.12em] text-[#B37927]">
+                      <td className="px-6 py-4 text-center text-[12px] font-bold tracking-[0.12em] text-[#B37927]">
                         {String(idx + 1).padStart(2, '0')}
                       </td>
-                      <td className="px-6 py-4 text-[15px] font-bold text-[#141416] group-hover:text-[#A8752A]">
+                      <td className="px-6 py-4 text-center text-[15px] font-bold text-[#141416] group-hover:text-[#A8752A]">
                         {leader.name}
                       </td>
-                      <td className="px-6 py-4">
+                      <td className="px-6 py-4 text-center">
                         <span
-                          className={`inline-flex rounded-full px-3 py-1 text-[11.5px] font-bold uppercase tracking-[0.08em] ${
+                          className={`inline-flex justify-center rounded-full px-3 py-1 text-[11.5px] font-bold uppercase tracking-[0.08em] ${
                             isOfficeBearer
                               ? 'bg-[#F5E9D3] text-[#9A681D]'
                               : 'bg-[#F3F1EC] text-[#57544E]'
@@ -167,11 +167,11 @@ const LeadershipTable = () => {
                           {leader.designation}
                         </span>
                       </td>
-                      <td className="px-6 py-4 text-right tabular-nums">
+                      <td className="px-6 py-4 text-center tabular-nums">
                         {leader.phone ? (
                           <a
                             href={`tel:${leader.phone}`}
-                            className="inline-flex items-center gap-2 text-[14px] font-semibold text-[#141416] transition-colors hover:text-[#B37927]"
+                            className="inline-flex items-center justify-center gap-2 text-[14px] font-semibold text-[#141416] transition-colors hover:text-[#B37927]"
                           >
                             <Phone
                               className="h-3.5 w-3.5 text-[#C8923E]"
