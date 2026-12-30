@@ -13,6 +13,7 @@ import MitraPage from '../Pages/MitraPage'
 import JoinMitraPage from '../Pages/JoinMitraPage'
 import ResourcesPage from '../Pages/ResourcesPage'
 import BlogPage from '../Pages/BlogPage'
+import BlogDetailPage from '../Pages/BlogDetailPage'
 import ContactPage from '../Pages/ContactPage'
 import GrievancesPage from '../Pages/GrievancesPage'
 import FindJobPage from '../Pages/FindJobPage'
@@ -39,6 +40,7 @@ const MainRoute = () => {
           <Route path="/join/mitra/apply" element={<JoinMitraPage />} />
           <Route path="/resources" element={<ResourcesPage />} />
           <Route path="/blog" element={<BlogPage />} />
+          <Route path="/blog/:slug" element={<BlogDetailPage />} />
           <Route path="/contact" element={<ContactPage />} />
           <Route path="/contact/grievances" element={<GrievancesPage />} />
           <Route path="/contact/find-job" element={<FindJobPage />} />

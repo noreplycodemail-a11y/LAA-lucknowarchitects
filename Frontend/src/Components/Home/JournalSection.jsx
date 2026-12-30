@@ -1,58 +1,8 @@
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { ArrowRight, ArrowUpRight, Calendar, User } from 'lucide-react'
-import futureArchImg from '../../assets/blog/future-architecture.webp'
-import redefiningArchImg from '../../assets/blog/redefining-architecture.webp'
-import aiArchImg from '../../assets/blog/ai-architecture.webp'
-import materialsImg from '../../assets/blog/building-materials-editorial.jpg'
 import skylineSketch from '../../assets/home/journal-skyline-sketch.jpg'
-
-const OFFICIAL_BLOGS = [
-  {
-    id: 'future-innovation',
-    no: '01',
-    tag: 'Architects',
-    author: 'LAA',
-    date: '31 Jan 2025',
-    title: 'The Future of Architecture: Embracing Innovation and Sustainability',
-    excerpt:
-      'Architecture is evolving at an unprecedented pace, blending cutting-edge technology with sustainable design principles.',
-    image: futureArchImg,
-  },
-  {
-    id: 'redefining-trends',
-    no: '02',
-    tag: 'Architects',
-    author: 'LAA',
-    date: '31 Jan 2025',
-    title: 'Redefining Architecture: Trends Shaping the Built Environment',
-    excerpt:
-      'Architecture is not just about designing buildings; it is about shaping the way people live, work, and interact with their surroundings.',
-    image: redefiningArchImg,
-  },
-  {
-    id: 'role-of-ai',
-    no: '03',
-    tag: 'Architects',
-    author: 'LAA',
-    date: '31 Jan 2025',
-    title: 'The Role of AI in Modern Architecture',
-    excerpt:
-      'From design optimization to predictive analytics, AI-powered tools are enhancing efficiency, creativity, and sustainability.',
-    image: aiArchImg,
-  },
-  {
-    id: 'building-materials',
-    no: '04',
-    tag: 'Architects',
-    author: 'LAA',
-    date: '31 Jan 2025',
-    title: 'The Future of Building Materials in Architecture',
-    excerpt:
-      'Innovative building materials are emerging to enhance sustainability, durability, and efficiency across modern construction.',
-    image: materialsImg,
-  },
-]
+import { BLOG_ARTICLES } from '../../data/blogData'
 
 const JournalSection = () => {
   return (
@@ -159,7 +109,7 @@ const JournalSection = () => {
 
         {/* 2x2 Luxury Editorial Split-Square Grid — ZERO Image Cropping */}
         <div className="mt-11 grid gap-7 lg:grid-cols-2">
-          {OFFICIAL_BLOGS.map((post, idx) => (
+          {BLOG_ARTICLES.map((post, idx) => (
             <motion.article
               key={post.id}
               initial={{ opacity: 0, y: 20 }}
@@ -220,12 +170,12 @@ const JournalSection = () => {
                     </span>
                     <span className="inline-flex items-center gap-1.5">
                       <Calendar className="h-3.5 w-3.5 text-[#B37927]" aria-hidden="true" />
-                      {post.date}
+                      {post.shortDate}
                     </span>
                   </div>
 
                   <h3 className="mt-3.5 text-[19px] font-bold leading-[1.28] tracking-[-0.015em] text-[#141416] transition-colors group-hover:text-[#A8752A]">
-                    <Link to="/blog" className="focus:outline-none">
+                    <Link to={`/blog/${post.slug}`} className="focus:outline-none">
                       <span className="absolute inset-0" aria-hidden="true" />
                       {post.title}
                     </Link>

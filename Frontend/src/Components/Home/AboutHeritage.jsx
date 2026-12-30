@@ -129,7 +129,7 @@ const AboutHeritage = () => {
                 </span>
               </h2>
 
-              <div className="mt-5 space-y-3.5 text-[15px] leading-[1.7] text-[#45433E]">
+              <div className="mt-5 space-y-3.5 text-justify text-[15px] leading-[1.7] text-[#45433E]">
                 <p>
                   The Lucknow Architects Association (LAA) was established in the late
                   sixties, by a group of eminent architects to provide a platform for

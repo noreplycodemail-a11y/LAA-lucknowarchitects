@@ -1,86 +1,13 @@
-import { useEffect, useRef, useState } from 'react'
+import { useState } from 'react'
+import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { ArrowUpRight, Calendar, Search, User, X } from 'lucide-react'
-import futureArchImg from '../../assets/blog/future-architecture.webp'
-import redefiningArchImg from '../../assets/blog/redefining-architecture.webp'
-import aiArchImg from '../../assets/blog/ai-architecture.webp'
-import materialsImg from '../../assets/blog/building-materials-editorial.jpg'
+import { ArrowUpRight, Calendar, Search, User } from 'lucide-react'
+import { BLOG_ARTICLES } from '../../data/blogData'
 
-export const OFFICIAL_BLOG_ARTICLES = [
-  {
-    id: 'future-innovation',
-    no: '01',
-    tag: 'Architects',
-    author: 'LAA',
-    date: 'January 31, 2025',
-    title: 'The Future of Architecture: Embracing Innovation and Sustainability',
-    excerpt:
-      'Architecture is evolving at an unprecedented pace, blending cutting-edge technology with sustainable design principles. As we move into the future, architects must embrace innovative approaches that balance aesthetics, functionality, and environmental responsibility.',
-    image: futureArchImg,
-    body: [
-      'Architecture is evolving at an unprecedented pace, blending cutting-edge technology with sustainable design principles. As we move into the future, architects must embrace innovative approaches that balance aesthetics, functionality, and environmental responsibility.',
-      'This article explores the latest trends shaping the future of architecture — from net-zero urban envelopes and passive micro-climate cooling to smart daylight optimization — and how professionals can stay ahead in a rapidly changing landscape.',
-    ],
-  },
-  {
-    id: 'redefining-trends',
-    no: '02',
-    tag: 'Architects',
-    author: 'LAA',
-    date: 'January 31, 2025',
-    title: 'Redefining Architecture: Trends Shaping the Built Environment',
-    excerpt:
-      "Architecture is not just about designing buildings; it's about shaping the way people live, work, and interact with their surroundings. The industry is undergoing a transformation driven by technological advancements and environmental challenges.",
-    image: redefiningArchImg,
-    body: [
-      "Architecture is not just about designing buildings; it's about shaping the way people live, work, and interact with their surroundings. The industry is undergoing a transformation, driven by technological advancements, environmental challenges, and changing societal needs.",
-      'From adaptive reuse of heritage structures to human-scaled walkable neighborhoods, these shifts are redefining how communities across Uttar Pradesh and India experience modern civic space.',
-    ],
-  },
-  {
-    id: 'role-of-ai',
-    no: '03',
-    tag: 'Architects',
-    author: 'LAA',
-    date: 'January 31, 2025',
-    title: 'The Role of AI in Modern Architecture',
-    excerpt:
-      'Artificial Intelligence (AI) is reshaping various industries, and architecture is no exception. From design optimization to predictive analytics, AI-powered tools are enhancing efficiency, creativity, and sustainability in the field.',
-    image: aiArchImg,
-    body: [
-      'Artificial Intelligence (AI) is reshaping various industries, and architecture is no exception. From design optimization to predictive analytics, AI-powered tools are enhancing efficiency, creativity, and sustainability in the field.',
-      'When paired thoughtfully with human intuition, climatic awareness, and material craft, digital intelligence enables architects to test structural, thermal, and spatial possibilities faster than ever before.',
-    ],
-  },
-  {
-    id: 'building-materials',
-    no: '04',
-    tag: 'Architects',
-    author: 'LAA',
-    date: 'January 31, 2025',
-    title: 'The Future of Building Materials in Architecture',
-    excerpt:
-      'As architecture evolves, so do the materials used in construction. Innovative building materials are emerging to enhance sustainability, durability, and efficiency across contemporary projects.',
-    image: materialsImg,
-    body: [
-      'As architecture evolves, so do the materials used in construction. Innovative building materials are emerging to enhance sustainability, durability, and efficiency.',
-      'Combining low-carbon concrete, engineered timber, recycled aggregates, and traditional breathable brick and lime plasters offers a compelling blueprint for resilient North Indian architecture.',
-    ],
-  },
-]
-
-const ArticlesGrid = ({ activeArticle, setActiveArticle }) => {
+const ArticlesGrid = () => {
   const [query, setQuery] = useState('')
-  const dialogRef = useRef(null)
 
-  useEffect(() => {
-    const dialog = dialogRef.current
-    if (!dialog) return
-    if (activeArticle && !dialog.open) dialog.showModal()
-    if (!activeArticle && dialog.open) dialog.close()
-  }, [activeArticle])
-
-  const filtered = OFFICIAL_BLOG_ARTICLES.filter((post) => {
+  const filtered = BLOG_ARTICLES.filter((post) => {
     const q = query.trim().toLowerCase()
     if (!q) return true
     return (
@@ -99,11 +26,10 @@ const ArticlesGrid = ({ activeArticle, setActiveArticle }) => {
               Latest News
             </h2>
             <ul className="mt-5 divide-y divide-[#EFE7D8]">
-              {OFFICIAL_BLOG_ARTICLES.map((post) => (
+              {BLOG_ARTICLES.map((post) => (
                 <li key={post.id} className="py-3.5 first:pt-0 last:pb-0">
-                  <button
-                    type="button"
-                    onClick={() => setActiveArticle(post)}
+                  <Link
+                    to={`/blog/${post.slug}`}
                     className="group flex w-full items-center gap-3.5 text-left"
                   >
                     <div className="h-16 w-16 shrink-0 overflow-hidden rounded-md bg-[#EAE4D9]">
@@ -122,7 +48,7 @@ const ArticlesGrid = ({ activeArticle, setActiveArticle }) => {
                         {post.date}
                       </span>
                     </div>
-                  </button>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -199,7 +125,10 @@ const ArticlesGrid = ({ activeArticle, setActiveArticle }) => {
                         </div>
 
                         <h3 className="mt-3 text-[20px] font-bold leading-snug text-[#141416] transition-colors group-hover:text-[#A8752A]">
-                          {post.title}
+                          <Link to={`/blog/${post.slug}`} className="focus:outline-none">
+                            <span className="absolute inset-0" aria-hidden="true" />
+                            {post.title}
+                          </Link>
                         </h3>
 
                         <span
@@ -213,14 +142,10 @@ const ArticlesGrid = ({ activeArticle, setActiveArticle }) => {
                       </div>
 
                       <div className="mt-5 flex items-center justify-between border-t border-[#EFE7D8] pt-4">
-                        <button
-                          type="button"
-                          onClick={() => setActiveArticle(post)}
-                          className="inline-flex items-center gap-1.5 text-[12px] font-bold uppercase tracking-[0.12em] text-[#141416] transition-colors hover:text-[#A8752A]"
-                        >
+                        <span className="inline-flex items-center gap-1.5 text-[12px] font-bold uppercase tracking-[0.12em] text-[#141416] transition-colors group-hover:text-[#A8752A]">
                           Read Article
                           <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                        </button>
+                        </span>
                         <span className="text-[11px] font-bold tracking-[0.18em] text-[#B37927]">
                           {post.no}
                         </span>
@@ -233,52 +158,6 @@ const ArticlesGrid = ({ activeArticle, setActiveArticle }) => {
           </div>
         </div>
       </div>
-
-      {/* Article Reader Dialog */}
-      <dialog
-        ref={dialogRef}
-        onCancel={(e) => {
-          e.preventDefault()
-          setActiveArticle(null)
-        }}
-        onClick={(e) => {
-          if (e.target === dialogRef.current) setActiveArticle(null)
-        }}
-        className="lightbox-dialog fixed inset-0 m-auto max-h-[88dvh] w-[min(94vw,760px)] overflow-y-auto rounded-xl border border-[#E6DDD0] bg-white p-0 text-[#111216] shadow-2xl"
-      >
-        {activeArticle && (
-          <div>
-            <div className="relative bg-[#101114]">
-              <img
-                src={activeArticle.image}
-                alt={activeArticle.title}
-                className="mx-auto max-h-[380px] w-full object-contain"
-              />
-              <button
-                type="button"
-                onClick={() => setActiveArticle(null)}
-                aria-label="Close article"
-                className="absolute right-4 top-4 inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#101114]/85 text-white hover:bg-[#E5A94C] hover:text-[#101114]"
-              >
-                <X className="h-4 w-4" aria-hidden="true" />
-              </button>
-            </div>
-            <div className="p-7 sm:p-9">
-              <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#B37927]">
-                {activeArticle.tag} · {activeArticle.author} · {activeArticle.date}
-              </p>
-              <h2 className="mt-2.5 text-[24px] font-extrabold leading-snug text-[#141416]">
-                {activeArticle.title}
-              </h2>
-              <div className="mt-5 space-y-4 text-[15px] leading-[1.8] text-[#45433E]">
-                {activeArticle.body.map((para, idx) => (
-                  <p key={idx}>{para}</p>
-                ))}
-              </div>
-            </div>
-          </div>
-        )}
-      </dialog>
     </section>
   )
 }

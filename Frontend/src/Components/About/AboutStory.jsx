@@ -35,7 +35,7 @@ const AboutStory = () => {
               <span className="italic text-[#B37927]">Association (LAA)</span>
             </h2>
 
-            <div className="mt-6 space-y-4 text-[15px] leading-[1.8] text-[#45433E]">
+            <div className="mt-6 space-y-4 text-justify text-[15px] leading-[1.8] text-[#45433E]">
               <p>
                 The Lucknow Architects Association (LAA) was established in late
                 sixties, by a group of eminent architects to provide platform for

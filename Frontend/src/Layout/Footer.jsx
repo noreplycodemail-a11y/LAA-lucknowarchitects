@@ -195,43 +195,45 @@ const Footer = () => {
           </div>
         </div>
 
-        {/* Bottom Copyright Bar */}
-        <div className="flex flex-col items-start justify-between gap-5 border-t border-white/10 pt-7 text-[12.5px] text-white/55 lg:flex-row lg:items-center">
-          <div className="space-y-1.5">
-            <p>
-              © {new Date().getFullYear()} Lucknow Architects Association (LAA). All rights
-              reserved.
-            </p>
-            <div className="flex flex-wrap items-center gap-4 text-[12px]">
-              <Link to="/resources" className="transition-colors hover:text-white">
-                Constitution &amp; Bylaws
-              </Link>
-              <span className="h-3 w-px bg-white/15" aria-hidden="true" />
-              <Link to="/contact" className="transition-colors hover:text-white">
-                Privacy Policy
-              </Link>
-              <span className="h-3 w-px bg-white/15" aria-hidden="true" />
-              <span className="font-mono text-[11px] text-[#E5A94C]/80">
-                EST. 1968 · LUCKNOW
-              </span>
-            </div>
-          </div>
+        {/* Bottom Copyright Bar — Single Balanced 3-Column Row */}
+        <div className="flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-7 text-[12px] text-white/60 lg:flex-row">
+          {/* Left: Copyright */}
+          <p className="whitespace-nowrap text-center lg:text-left">
+            © {new Date().getFullYear()} Lucknow Architects Association (LAA). All rights
+            reserved.
+          </p>
 
+          {/* Middle: White CodeCrafter Logo Credit */}
           <a
             href="https://www.codecrafter.co.in/"
             target="_blank"
             rel="noopener noreferrer"
-            className="group inline-flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.03] px-4 py-2 transition-all duration-200 hover:border-[#E5A94C]/45 hover:bg-white/[0.06]"
+            className="group inline-flex shrink-0 items-center gap-2.5 whitespace-nowrap transition-opacity duration-200 hover:opacity-100"
           >
-            <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-white/60 transition-colors group-hover:text-[#F3BE63]">
+            <span className="text-[10.5px] font-semibold uppercase tracking-[0.16em] text-white/65 transition-colors group-hover:text-[#F3BE63]">
               Digitally Architected by
             </span>
             <img
               src={codecrafterLogo}
               alt="CodeCrafter Web Solutions"
-              className="h-7 w-auto object-contain transition-transform duration-200 group-hover:scale-[1.04]"
+              className="h-6 w-auto object-contain brightness-0 invert opacity-90 transition-all duration-200 group-hover:scale-[1.04] group-hover:opacity-100"
             />
           </a>
+
+          {/* Right: Links & Est. */}
+          <div className="flex flex-wrap items-center justify-center gap-3.5 whitespace-nowrap lg:justify-end">
+            <Link to="/resources" className="transition-colors hover:text-white">
+              Constitution &amp; Bylaws
+            </Link>
+            <span className="h-3 w-px bg-white/15" aria-hidden="true" />
+            <Link to="/contact" className="transition-colors hover:text-white">
+              Privacy Policy
+            </Link>
+            <span className="h-3 w-px bg-white/15" aria-hidden="true" />
+            <span className="text-[11px] font-medium text-[#E5A94C]/85">
+              EST. 1968 · LUCKNOW
+            </span>
+          </div>
         </div>
       </div>
     </footer>
