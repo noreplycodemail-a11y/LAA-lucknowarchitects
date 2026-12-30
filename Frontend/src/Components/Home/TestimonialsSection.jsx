@@ -1,22 +1,10 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { motion } from 'framer-motion'
-import { ArrowLeft, ArrowRight, Quote } from 'lucide-react'
+import { AnimatePresence, motion } from 'framer-motion'
+import { ArrowLeft, ArrowRight, Quote, Star } from 'lucide-react'
+import heritageSketch from '../../assets/home/bara-imambara-sketch.jpg'
+import canopyBg from '../../assets/home/testimonial-canopy.jpg'
 
 const TESTIMONIALS = [
-  {
-    initials: 'JA',
-    name: 'Junaid Ahmad',
-    time: '2 months ago',
-    quote:
-      'The team at Lucknow Architects Association helped turn my vision into reality. They offered exceptional guidance and delivered results beyond expectations.',
-  },
-  {
-    initials: 'SS',
-    name: 'Shekhar Sharma',
-    time: '2 months ago',
-    quote:
-      'Exceptional experience working with Lucknow Architects Association. Their professionalism and attention to detail are unmatched.',
-  },
   {
     initials: 'JY',
     name: 'Jitendra Yadav',
@@ -37,6 +25,20 @@ const TESTIMONIALS = [
     time: '4 months ago',
     quote:
       'Being associated with Lucknow Architects Association has been a great professional experience. The organisation continuously works towards the growth of its members.',
+  },
+  {
+    initials: 'JA',
+    name: 'Junaid Ahmad',
+    time: '2 months ago',
+    quote:
+      'The team at Lucknow Architects Association helped turn my vision into reality. They offered exceptional guidance and delivered results beyond expectations.',
+  },
+  {
+    initials: 'SS',
+    name: 'Shekhar Sharma',
+    time: '2 months ago',
+    quote:
+      'Exceptional experience working with Lucknow Architects Association. Their professionalism and attention to detail are unmatched.',
   },
   {
     initials: 'VM',
@@ -61,163 +63,309 @@ const TESTIMONIALS = [
   },
 ]
 
+const GoldStars = ({ size = 'h-3.5 w-3.5' }) => (
+  <div className="flex items-center gap-0.5 text-[#E5A94C]" aria-label="5 out of 5 stars">
+    {[0, 1, 2, 3, 4].map((n) => (
+      <Star key={n} className={`${size} fill-current`} aria-hidden="true" />
+    ))}
+  </div>
+)
+
+const SideCard = ({ item, onSelect }) => (
+  <motion.figure
+    layout
+    initial={{ opacity: 0, y: 18 }}
+    animate={{ opacity: 1, y: 0 }}
+    exit={{ opacity: 0, y: -12 }}
+    transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
+    whileHover={{ y: -5 }}
+    onClick={onSelect}
+    role="button"
+    tabIndex={0}
+    onKeyDown={(e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault()
+        onSelect()
+      }
+    }}
+    aria-label={`Highlight testimonial from ${item.name}`}
+    className="group flex min-h-[290px] cursor-pointer flex-col justify-between rounded-[22px] border border-[#EDE3D1] bg-white p-7 shadow-[0_18px_45px_rgba(20,18,14,0.06)] transition-shadow duration-300 hover:border-[#DEC599] hover:shadow-[0_24px_55px_rgba(179,121,39,0.12)]"
+  >
+    <div>
+      <div className="flex items-center justify-between">
+        <GoldStars size="h-3.5 w-3.5" />
+        <Quote className="h-7 w-7 fill-[#E6D7BE] text-[#E6D7BE] transition-colors group-hover:fill-[#E5A94C]/65 group-hover:text-[#E5A94C]/65" aria-hidden="true" />
+      </div>
+
+      <blockquote className="mt-5 text-[14.5px] leading-[1.7] text-[#35332E]">
+        &ldquo;{item.quote}&rdquo;
+      </blockquote>
+    </div>
+
+    <figcaption className="mt-7 flex items-center gap-3.5 pt-2">
+      <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-2 border-[#E6DAC4] bg-[#141519] text-[13px] font-bold tracking-wider text-[#F3BE63] shadow-sm transition-transform duration-300 group-hover:scale-105">
+        {item.initials}
+      </span>
+      <div className="min-w-0">
+        <span className="block truncate text-[15px] font-bold text-[#141416]">
+          {item.name}
+        </span>
+        <span className="block text-[12px] text-[#7A7469]">{item.time}</span>
+      </div>
+    </figcaption>
+  </motion.figure>
+)
+
 const TestimonialsSection = () => {
-  const trackRef = useRef(null)
   const [activeIdx, setActiveIdx] = useState(0)
-  const [isHovered, setIsHovered] = useState(false)
+  const [isPaused, setIsPaused] = useState(false)
+  const touchStartX = useRef(null)
 
-  const scrollStep = useCallback((dir) => {
-    const track = trackRef.current
-    if (!track) return
-    const card = track.querySelector('[data-quote-card]')
-    const step = card ? card.getBoundingClientRect().width + 24 : 380
-    const maxScroll = track.scrollWidth - track.clientWidth
+  const total = TESTIMONIALS.length
+  const prevIdx = (activeIdx - 1 + total) % total
+  const nextIdx = (activeIdx + 1) % total
 
-    if (dir > 0 && track.scrollLeft >= maxScroll - 8) {
-      track.scrollTo({ left: 0, behavior: 'smooth' })
-    } else if (dir < 0 && track.scrollLeft <= 8) {
-      track.scrollTo({ left: maxScroll, behavior: 'smooth' })
-    } else {
-      track.scrollBy({ left: dir * step, behavior: 'smooth' })
-    }
-  }, [])
+  const goTo = useCallback(
+    (idx) => {
+      setActiveIdx((idx + total) % total)
+    },
+    [total],
+  )
 
   useEffect(() => {
-    const track = trackRef.current
-    if (!track) return
-    const onScroll = () => {
-      const card = track.querySelector('[data-quote-card]')
-      const step = card ? card.getBoundingClientRect().width + 24 : 380
-      setActiveIdx(
-        Math.max(0, Math.min(TESTIMONIALS.length - 1, Math.round(track.scrollLeft / step)))
-      )
-    }
-    track.addEventListener('scroll', onScroll, { passive: true })
-    return () => track.removeEventListener('scroll', onScroll)
-  }, [])
+    if (isPaused) return
+    const timer = setInterval(() => {
+      setActiveIdx((prev) => (prev + 1) % total)
+    }, 5500)
+    return () => clearInterval(timer)
+  }, [isPaused, total])
 
-  useEffect(() => {
-    if (isHovered) return
-    const t = setInterval(() => scrollStep(1), 5500)
-    return () => clearInterval(t)
-  }, [isHovered, scrollStep])
+  const handleTouchStart = (e) => {
+    touchStartX.current = e.touches[0]?.clientX ?? null
+  }
+  const handleTouchEnd = (e) => {
+    if (touchStartX.current === null) return
+    const diff = touchStartX.current - (e.changedTouches[0]?.clientX ?? touchStartX.current)
+    touchStartX.current = null
+    if (Math.abs(diff) > 45) {
+      goTo(diff > 0 ? activeIdx + 1 : activeIdx - 1)
+    }
+  }
+
+  const activeItem = TESTIMONIALS[activeIdx]
 
   return (
     <section
       aria-labelledby="testimonials-heading"
-      className="border-b border-[#E3D8C6] bg-[#F0EAE0] py-14 sm:py-20 lg:py-24"
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
+      onMouseEnter={() => setIsPaused(true)}
+      onMouseLeave={() => setIsPaused(false)}
+      onTouchStart={handleTouchStart}
+      onTouchEnd={handleTouchEnd}
+      className="relative overflow-hidden border-b border-[#E6DAC4] bg-[#FAF7F2] py-16 sm:py-20 lg:py-24"
     >
-      <div className="mx-auto max-w-[1380px] px-5 lg:px-10">
-        <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-          <div className="max-w-xl">
-            <p className="inline-flex items-center gap-3 text-[11.5px] font-bold uppercase tracking-[0.22em] text-[#A8752A]">
-              <span className="h-[1.5px] w-8 bg-[#C8923E]" aria-hidden="true" />
-              Testimonials
-            </p>
-            <h2
-              id="testimonials-heading"
-              className="mt-3.5 text-[clamp(2rem,3.4vw,3rem)] font-bold leading-[1.08] tracking-[-0.025em] text-[#141416]"
-            >
-              What Our Community{' '}
-              <span className="italic text-[#B37927]">Says</span>
-            </h2>
-            <p className="mt-3 text-[15px] leading-relaxed text-[#57544E]">
-              Experiences and thoughts from people connected with the LAA community.
-            </p>
-          </div>
+      {/* Top-Right Delicate Bara Imambara Architectural Line-Art Sketch */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute right-[-4%] top-1 hidden w-[56%] max-w-[780px] select-none md:block lg:right-[0%] lg:top-0"
+      >
+        <img
+          src={heritageSketch}
+          alt=""
+          className="h-auto w-full object-contain opacity-90 mix-blend-multiply"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#FAF7F2] via-transparent to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#FAF7F2] to-transparent" />
+      </div>
 
-          <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={() => scrollStep(-1)}
-              aria-label="Previous testimonial"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#D4C7B2] bg-white text-[#141416] transition-colors hover:border-[#141416] hover:bg-[#141416] hover:text-white"
-            >
-              <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-            </button>
-            <button
-              type="button"
-              onClick={() => scrollStep(1)}
-              aria-label="Next testimonial"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#D4C7B2] bg-white text-[#141416] transition-colors hover:border-[#141416] hover:bg-[#141416] hover:text-white"
-            >
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </button>
-          </div>
+      {/* Subtle Ambient Architectural Wave Lines */}
+      <svg
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-44 w-full text-[#C9A670]/16"
+        viewBox="0 0 1440 180"
+        fill="none"
+        preserveAspectRatio="none"
+      >
+        <path
+          d="M0 140 C 260 60, 480 175, 760 110 C 1040 45, 1220 155, 1440 90"
+          stroke="currentColor"
+          strokeWidth="1.2"
+        />
+        <path
+          d="M0 160 C 300 95, 520 185, 820 130 C 1100 80, 1260 165, 1440 120"
+          stroke="currentColor"
+          strokeWidth="0.9"
+        />
+      </svg>
+
+      <div className="relative mx-auto max-w-[1440px] px-5 lg:px-10">
+        {/* Header Row */}
+        <div className="max-w-xl pb-4 md:pb-8">
+          <p className="inline-flex items-center gap-3 text-[11.5px] font-bold uppercase tracking-[0.22em] text-[#A8752A]">
+            <span className="h-[1.5px] w-8 bg-[#C8923E]" aria-hidden="true" />
+            Testimonials
+          </p>
+          <h2
+            id="testimonials-heading"
+            className="mt-3.5 text-[clamp(2rem,3.6vw,3.15rem)] font-bold leading-[1.06] tracking-[-0.025em] text-[#141416]"
+          >
+            What Our Community{' '}
+            <span className="italic text-[#B37927]">Says</span>
+          </h2>
+          <p className="mt-3 text-[15px] leading-relaxed text-[#57544E]">
+            Experiences and thoughts from people connected with the LAA community.
+          </p>
         </div>
 
-        {/* Horizontal Carousel */}
-        <div
-          ref={trackRef}
-          className="mt-10 flex snap-x snap-mandatory gap-6 overflow-x-auto pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-        >
-          {TESTIMONIALS.map((item, idx) => (
-            <motion.figure
-              key={`${item.name}-${idx}`}
-              data-quote-card
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.45, delay: Math.min(idx * 0.05, 0.2) }}
-              className="flex w-[90%] shrink-0 snap-start flex-col justify-between rounded-xl border border-[#E6DAC4] bg-white p-6 shadow-[0_12px_30px_rgba(20,18,14,0.04)] sm:w-[48%] sm:p-8 lg:w-[calc(33.333%-16px)]"
-            >
-              <div>
-                <div className="flex items-center justify-between">
-                  <span
-                    className="text-[14px] tracking-[0.14em] text-[#D99B38]"
-                    aria-label="5 out of 5 stars"
-                  >
-                    ★★★★★
-                  </span>
-                  <Quote className="h-6 w-6 text-[#E5D7BF]" aria-hidden="true" />
-                </div>
-
-                <blockquote className="mt-5 text-[15px] leading-[1.75] text-[#45433E]">
-                  “{item.quote}”
-                </blockquote>
-              </div>
-
-              <figcaption className="mt-7 flex items-center gap-3.5 border-t border-[#F0E9DC] pt-5">
-                <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#121316] text-[13px] font-bold tracking-wider text-[#F3BE63]">
-                  {item.initials}
-                </span>
-                <div>
-                  <span className="block text-[15px] font-bold text-[#141416]">
-                    {item.name}
-                  </span>
-                  <span className="block text-[12px] text-[#7A756B]">
-                    {item.time}
-                  </span>
-                </div>
-              </figcaption>
-            </motion.figure>
-          ))}
-        </div>
-
-        {/* Minimal Progress Dots */}
-        <div className="mt-5 flex items-center justify-center gap-2">
-          {TESTIMONIALS.map((item, idx) => (
-            <button
-              key={`${item.name}-dot`}
-              type="button"
-              aria-label={`View testimonial from ${item.name}`}
-              onClick={() => {
-                const track = trackRef.current
-                const card = track?.querySelector('[data-quote-card]')
-                const step = card ? card.getBoundingClientRect().width + 24 : 380
-                track?.scrollTo({ left: idx * step, behavior: 'smooth' })
-              }}
-              className="py-1"
-            >
-              <span
-                className={`block h-[2.5px] transition-all duration-300 ${
-                  activeIdx === idx ? 'w-8 bg-[#141416]' : 'w-4 bg-[#D4C7B2]'
-                }`}
+        {/* 3-Card Spotlight Carousel Stage */}
+        <div className="mt-8 grid items-center gap-6 lg:mt-6 lg:grid-cols-12 lg:gap-7">
+          {/* Left Side Card (Desktop) */}
+          <div className="hidden lg:col-span-3 lg:block">
+            <AnimatePresence mode="wait">
+              <SideCard
+                key={`prev-${prevIdx}`}
+                item={TESTIMONIALS[prevIdx]}
+                onSelect={() => goTo(prevIdx)}
               />
-            </button>
-          ))}
+            </AnimatePresence>
+          </div>
+
+          {/* Center Featured Dark Architectural Card */}
+          <div className="lg:col-span-6">
+            <AnimatePresence mode="wait">
+              <motion.figure
+                key={`active-${activeIdx}`}
+                initial={{ opacity: 0, scale: 0.97, y: 12 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.97, y: -12 }}
+                transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+                className="relative flex min-h-[320px] flex-col justify-between overflow-hidden rounded-[22px] bg-[#141519] p-7 text-white shadow-[0_32px_70px_rgba(14,15,18,0.28)] sm:min-h-[340px] sm:p-10"
+              >
+                {/* Sculptural Curved Timber Architecture Background */}
+                <img
+                  src={canopyBg}
+                  alt=""
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 h-full w-full object-cover object-right opacity-90"
+                />
+
+                {/* Smooth Obsidian Left-to-Right Scrim so Quote stays Ultra-Crisp */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#121317] via-[#121317]/88 to-[#121317]/15"
+                />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#121317]/85 via-transparent to-[#121317]/35"
+                />
+
+                {/* Signature Golden Curved Corner Ribbon */}
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -bottom-3 -right-3 h-16 w-16 rounded-tl-[36px] bg-gradient-to-tl from-[#D99B38] via-[#EFAf4C] to-[#F6CA70] opacity-95"
+                  style={{ clipPath: 'polygon(100% 0, 100% 100%, 0 100%)' }}
+                />
+
+                <div className="relative z-10 max-w-[430px]">
+                  {/* Quote Mark + 5 Stars Row */}
+                  <div className="flex items-center gap-4">
+                    <Quote
+                      className="h-9 w-9 fill-[#F3BE63] text-[#F3BE63]"
+                      aria-hidden="true"
+                    />
+                    <GoldStars size="h-4 w-4" />
+                  </div>
+
+                  {/* Larger Crisp Editorial Quote */}
+                  <blockquote className="mt-5 text-[18px] font-medium leading-[1.58] tracking-[-0.01em] text-white sm:text-[21px]">
+                    &ldquo;{activeItem.quote}&rdquo;
+                  </blockquote>
+
+                  {/* Short Gold Hairline Divider */}
+                  <span
+                    aria-hidden="true"
+                    className="mt-6 block h-[2px] w-10 bg-[#F3BE63]"
+                  />
+                </div>
+
+                {/* Author Footer with Vertical Hairline */}
+                <figcaption className="relative z-10 mt-6 flex items-center gap-4">
+                  <span className="inline-flex h-14 w-14 shrink-0 items-center justify-center rounded-full border-2 border-[#F3BE63]/65 bg-[#1B1D23]/95 text-[15px] font-bold tracking-wider text-[#F3BE63] shadow-lg backdrop-blur-sm">
+                    {activeItem.initials}
+                  </span>
+                  <span className="h-9 w-px bg-white/25" aria-hidden="true" />
+                  <div>
+                    <span className="block text-[17px] font-bold tracking-[-0.01em] text-white">
+                      {activeItem.name}
+                    </span>
+                    <span className="mt-0.5 block text-[13px] text-white/75">
+                      {activeItem.time}
+                    </span>
+                  </div>
+                </figcaption>
+              </motion.figure>
+            </AnimatePresence>
+          </div>
+
+          {/* Right Side Card (Desktop) */}
+          <div className="hidden lg:col-span-3 lg:block">
+            <AnimatePresence mode="wait">
+              <SideCard
+                key={`next-${nextIdx}`}
+                item={TESTIMONIALS[nextIdx]}
+                onSelect={() => goTo(nextIdx)}
+              />
+            </AnimatePresence>
+          </div>
+        </div>
+
+        {/* Bottom Centered Navigation Controls */}
+        <div className="mt-9 flex items-center justify-center gap-5 sm:gap-6">
+          <button
+            type="button"
+            onClick={() => goTo(activeIdx - 1)}
+            aria-label="Previous testimonial"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#D8CBB4] bg-white/90 text-[#141416] shadow-sm transition-all duration-200 hover:border-[#141416] hover:bg-[#141416] hover:text-[#F3BE63]"
+          >
+            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+          </button>
+
+          <div
+            className="flex items-center gap-2"
+            role="tablist"
+            aria-label="Choose testimonial"
+          >
+            {TESTIMONIALS.map((item, idx) => {
+              const isActive = idx === activeIdx
+              return (
+                <button
+                  key={`${item.name}-pill`}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  aria-label={`View testimonial from ${item.name}`}
+                  onClick={() => goTo(idx)}
+                  className="py-1.5"
+                >
+                  <span
+                    className={`block h-[4.5px] rounded-full transition-all duration-300 ${
+                      isActive
+                        ? 'w-9 bg-gradient-to-r from-[#D99B38] to-[#F3BE63]'
+                        : 'w-5 bg-[#DED3BF] hover:bg-[#C8B89C]'
+                    }`}
+                  />
+                </button>
+              )
+            })}
+          </div>
+
+          <button
+            type="button"
+            onClick={() => goTo(activeIdx + 1)}
+            aria-label="Next testimonial"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#D8CBB4] bg-white/90 text-[#141416] shadow-sm transition-all duration-200 hover:border-[#141416] hover:bg-[#141416] hover:text-[#F3BE63]"
+          >
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </button>
         </div>
       </div>
     </section>

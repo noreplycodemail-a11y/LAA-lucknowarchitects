@@ -58,8 +58,37 @@ const ExploreLAASection = () => {
   return (
     <section
       aria-labelledby="explore-heading"
-      className="relative overflow-hidden border-t border-[#E3D8C6] bg-[#F0EAE0] py-14 sm:py-20 lg:py-24"
+      className="relative overflow-hidden border-t border-[#E3D8C6] bg-gradient-to-b from-[#F2ECE2] via-[#EBE1D1] to-[#F4EEE4] py-14 sm:py-20 lg:py-24"
     >
+      {/* Minimal Architectural Drafting Grid + Warm Ambient Glow */}
+      <div
+        aria-hidden="true"
+        className="bg-arch-grid-fade pointer-events-none absolute inset-0 opacity-75"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-24 top-16 h-[320px] w-[320px] rounded-full bg-[#C8923E]/14 blur-3xl"
+      />
+      {/* Delicate Bottom-Right Awadhi Arch Contour Watermark */}
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 260 280"
+        fill="none"
+        className="pointer-events-none absolute -bottom-10 right-6 hidden h-[280px] w-[260px] text-[#B37927]/[0.12] lg:block"
+      >
+        <path
+          d="M25 280V145C25 82 78 38 130 14C182 38 235 82 235 145V280"
+          stroke="currentColor"
+          strokeWidth="1.2"
+        />
+        <path
+          d="M55 280V152C55 104 92 70 130 50C168 70 205 104 205 152V280"
+          stroke="currentColor"
+          strokeWidth="0.8"
+          strokeDasharray="5 6"
+        />
+      </svg>
+
       {/* Subtle Top-Left Blueprint Arc */}
       <svg
         aria-hidden="true"

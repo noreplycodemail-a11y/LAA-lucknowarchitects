@@ -44,8 +44,31 @@ const AboutHeritage = () => {
   return (
     <section
       aria-labelledby="about-heading"
-      className="relative overflow-hidden bg-[#FAF7F2] py-14 sm:py-20 lg:py-24"
+      className="relative overflow-hidden bg-gradient-to-b from-[#FAF7F2] via-[#F7F2E8] to-[#FAF7F2] py-14 sm:py-20 lg:py-24"
     >
+      {/* Minimal Architectural Drafting Grid Texture */}
+      <div
+        aria-hidden="true"
+        className="bg-arch-grid-fade pointer-events-none absolute inset-0 opacity-60"
+      />
+
+      {/* Soft Warm Ambient Glow Behind Awadhi Arch Triptych */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute right-[4%] top-1/2 h-[420px] w-[420px] -translate-y-1/2 rounded-full bg-[#E5A94C]/12 blur-3xl"
+      />
+
+      {/* Delicate Bottom-Left Drafting Datum Hairlines */}
+      <svg
+        aria-hidden="true"
+        className="pointer-events-none absolute -bottom-10 -left-12 h-[260px] w-[260px] text-[#C9A670]/18"
+        viewBox="0 0 260 260"
+        fill="none"
+      >
+        <circle cx="80" cy="180" r="95" stroke="currentColor" strokeWidth="1" />
+        <circle cx="80" cy="180" r="145" stroke="currentColor" strokeWidth="0.7" strokeDasharray="5 6" />
+      </svg>
+
       {/* Subtle Blueprint Geometry Arcs in Top-Right Corner */}
       <svg
         aria-hidden="true"

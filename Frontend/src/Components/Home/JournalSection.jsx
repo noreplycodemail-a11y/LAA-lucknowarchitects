@@ -5,6 +5,7 @@ import futureArchImg from '../../assets/blog/future-architecture.webp'
 import redefiningArchImg from '../../assets/blog/redefining-architecture.webp'
 import aiArchImg from '../../assets/blog/ai-architecture.webp'
 import materialsImg from '../../assets/blog/building-materials-editorial.jpg'
+import skylineSketch from '../../assets/home/journal-skyline-sketch.jpg'
 
 const OFFICIAL_BLOGS = [
   {
@@ -57,9 +58,68 @@ const JournalSection = () => {
   return (
     <section
       aria-labelledby="journal-heading"
-      className="bg-white py-14 sm:py-20 lg:py-24"
+      className="relative overflow-hidden border-t border-[#E6DAC4] bg-gradient-to-b from-[#F8F3EA] via-[#F2EADF] to-[#F8F3EA] py-16 sm:py-22 lg:py-26"
     >
-      <div className="mx-auto max-w-[1380px] px-5 lg:px-10">
+      {/* Top Ornamental Centered Gold Hairline */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 flex justify-center"
+      >
+        <span className="h-[2px] w-44 bg-gradient-to-r from-transparent via-[#D99B38] to-transparent" />
+      </div>
+
+      {/* Subtle Drafting Grid Surface */}
+      <div
+        aria-hidden="true"
+        className="bg-arch-grid-fade pointer-events-none absolute inset-0 opacity-70"
+      />
+
+      {/* Top-Right Bespoke Sustainable Skyline Architectural Sketch */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute right-[-4%] top-0 hidden w-[56%] max-w-[780px] select-none md:block lg:right-[0%]"
+      >
+        <img
+          src={skylineSketch}
+          alt=""
+          className="h-auto w-full object-contain opacity-90 mix-blend-multiply"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#F8F3EA] via-[#F8F3EA]/20 to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#F4EFE5] to-transparent" />
+      </div>
+
+      {/* Warm Ambient Gold Corner Glows */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -left-24 bottom-12 h-[340px] w-[340px] rounded-full bg-[#E5A94C]/12 blur-3xl"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-24 bottom-16 h-[300px] w-[300px] rounded-full bg-[#C8923E]/12 blur-3xl"
+      />
+
+      {/* Subtle Bottom-Left Compass Crosshair Arcs */}
+      <svg
+        aria-hidden="true"
+        className="pointer-events-none absolute -bottom-24 -left-24 h-[340px] w-[340px] text-[#B37927]/[0.14]"
+        viewBox="0 0 340 340"
+        fill="none"
+      >
+        <circle cx="170" cy="170" r="110" stroke="currentColor" strokeWidth="1" />
+        <circle cx="170" cy="170" r="158" stroke="currentColor" strokeWidth="0.7" strokeDasharray="5 7" />
+        <line x1="0" y1="170" x2="340" y2="170" stroke="currentColor" strokeWidth="0.6" strokeDasharray="5 6" />
+        <line x1="170" y1="0" x2="170" y2="340" stroke="currentColor" strokeWidth="0.6" strokeDasharray="5 6" />
+      </svg>
+
+      {/* Subtle Vertical Margin Watermark on Wide Screens */}
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute left-6 top-1/2 hidden -translate-y-1/2 -rotate-90 select-none text-[10px] font-bold uppercase tracking-[0.34em] text-[#9A7A4A]/45 2xl:block"
+      >
+        LAA · Architectural Journal
+      </span>
+
+      <div className="relative mx-auto max-w-[1380px] px-5 lg:px-10">
         {/* Header */}
         <div className="flex flex-col justify-between gap-6 border-b border-[#EAE4D9] pb-8 lg:flex-row lg:items-end">
           <div className="max-w-xl">

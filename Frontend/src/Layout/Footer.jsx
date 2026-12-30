@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowRight, Mail, MapPin, Phone, Check } from 'lucide-react'
 import LogoMark from './LogoMark'
+import codecrafterLogo from '../assets/codecrafter-logo.webp'
 
 const QUICK_LINKS = [
   { label: 'About LAA', to: '/about' },
@@ -195,22 +196,42 @@ const Footer = () => {
         </div>
 
         {/* Bottom Copyright Bar */}
-        <div className="flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-7 text-[12.5px] text-white/55 sm:flex-row sm:items-center">
-          <p>
-            © {new Date().getFullYear()} Lucknow Architects Association (LAA). All rights
-            reserved.
-          </p>
-          <div className="flex flex-wrap items-center gap-5">
-            <Link to="/resources" className="hover:text-white">
-              Constitution & Bylaws
-            </Link>
-            <Link to="/contact" className="hover:text-white">
-              Privacy Policy
-            </Link>
-            <span className="font-mono text-[11px] text-[#E5A94C]/80">
-              EST. 1968 · LUCKNOW
-            </span>
+        <div className="flex flex-col items-start justify-between gap-5 border-t border-white/10 pt-7 text-[12.5px] text-white/55 lg:flex-row lg:items-center">
+          <div className="space-y-1.5">
+            <p>
+              © {new Date().getFullYear()} Lucknow Architects Association (LAA). All rights
+              reserved.
+            </p>
+            <div className="flex flex-wrap items-center gap-4 text-[12px]">
+              <Link to="/resources" className="transition-colors hover:text-white">
+                Constitution &amp; Bylaws
+              </Link>
+              <span className="h-3 w-px bg-white/15" aria-hidden="true" />
+              <Link to="/contact" className="transition-colors hover:text-white">
+                Privacy Policy
+              </Link>
+              <span className="h-3 w-px bg-white/15" aria-hidden="true" />
+              <span className="font-mono text-[11px] text-[#E5A94C]/80">
+                EST. 1968 · LUCKNOW
+              </span>
+            </div>
           </div>
+
+          <a
+            href="https://www.codecrafter.co.in/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group inline-flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.03] px-4 py-2 transition-all duration-200 hover:border-[#E5A94C]/45 hover:bg-white/[0.06]"
+          >
+            <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-white/60 transition-colors group-hover:text-[#F3BE63]">
+              Digitally Architected by
+            </span>
+            <img
+              src={codecrafterLogo}
+              alt="CodeCrafter Web Solutions"
+              className="h-7 w-auto object-contain transition-transform duration-200 group-hover:scale-[1.04]"
+            />
+          </a>
         </div>
       </div>
     </footer>

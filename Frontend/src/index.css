@@ -58,6 +58,31 @@
   background-size: 64px 64px;
 }
 
+/* Minimal cohesive architectural textures for light Home sections */
+.bg-arch-dots {
+  background-image: radial-gradient(rgba(168, 117, 42, 0.2) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.bg-arch-diagonal {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(179, 121, 39, 0.035),
+    rgba(179, 121, 39, 0.035) 1px,
+    transparent 1px,
+    transparent 24px
+  );
+}
+
+.bg-arch-grid-fade {
+  background-image:
+    linear-gradient(to right, rgba(168, 117, 42, 0.09) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(168, 117, 42, 0.09) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 88% 80% at 50% 50%, black 38%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 88% 80% at 50% 50%, black 38%, transparent 100%);
+}
+
 /* Hero Carousel Track (native scroll-snap foundation) */
 .hero-carousel-track {
   display: flex;

@@ -53,11 +53,38 @@ const LeadershipSection = () => {
   return (
     <section
       aria-labelledby="leadership-heading"
-      className="relative overflow-hidden bg-white py-14 sm:py-20 lg:py-24"
+      className="relative overflow-hidden bg-gradient-to-b from-white via-[#FCFBF8] to-white py-14 sm:py-20 lg:py-24"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >
-      <div className="mx-auto max-w-[1380px] px-5 lg:px-10">
+      {/* Minimal Micro-Dot Drafting Surface (soft radial fade) */}
+      <div
+        aria-hidden="true"
+        className="bg-arch-dots pointer-events-none absolute inset-0 opacity-75"
+        style={{
+          maskImage:
+            'radial-gradient(ellipse 90% 80% at 50% 50%, black 35%, transparent 100%)',
+          WebkitMaskImage:
+            'radial-gradient(ellipse 90% 80% at 50% 50%, black 35%, transparent 100%)',
+        }}
+      />
+
+      {/* Soft Warm Accent Glows */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-24 -top-20 h-[320px] w-[320px] rounded-full bg-[#E5A94C]/10 blur-3xl"
+      />
+      <svg
+        aria-hidden="true"
+        className="pointer-events-none absolute -bottom-24 -left-24 h-[320px] w-[320px] text-[#C9A670]/20"
+        viewBox="0 0 320 320"
+        fill="none"
+      >
+        <circle cx="160" cy="160" r="105" stroke="currentColor" strokeWidth="1" />
+        <circle cx="160" cy="160" r="148" stroke="currentColor" strokeWidth="0.7" strokeDasharray="4 7" />
+      </svg>
+
+      <div className="relative mx-auto max-w-[1380px] px-5 lg:px-10">
         {/* Header Row */}
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div className="max-w-xl">
