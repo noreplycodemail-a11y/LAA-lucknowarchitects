@@ -4,6 +4,7 @@ import HomePage from '../Pages/HomePage'
 import AboutPage from '../Pages/AboutPage'
 import TeamPage from '../Pages/TeamPage'
 import EventsPage from '../Pages/EventsPage'
+import EventDetailPage from '../Pages/EventDetailPage'
 import CompetitionsPage from '../Pages/CompetitionsPage'
 import GalleryPage from '../Pages/GalleryPage'
 import JoinPage from '../Pages/JoinPage'
@@ -31,6 +32,7 @@ const MainRoute = () => {
           <Route path="/team" element={<TeamPage />} />
           <Route path="/team/:slug" element={<TeamPage />} />
           <Route path="/events" element={<EventsPage />} />
+          <Route path="/events/:slug" element={<EventDetailPage />} />
           <Route path="/competitions" element={<CompetitionsPage />} />
           <Route path="/gallery" element={<GalleryPage />} />
           <Route path="/join" element={<JoinPage />} />

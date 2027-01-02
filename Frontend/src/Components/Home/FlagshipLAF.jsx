@@ -17,7 +17,11 @@ import awadhiArches from '../../assets/awadhi-arches.jpg'
 
 const LAF_DETAILS = [
   { icon: Calendar, label: 'Dates', value: '22, 23, 24 January 2027' },
-  { icon: MapPin, label: 'Venue', value: 'To be announced' },
+  {
+    icon: MapPin,
+    label: 'Venue',
+    value: 'Bharat Ratna Shri Atal Bihari Vajpayee Ekana Cricket Stadium, Lucknow',
+  },
   { icon: Users, label: 'Organised by', value: 'Lucknow Architects Association' },
   {
     icon: Layers,
@@ -145,7 +149,7 @@ const FlagshipLAF = () => {
             <span className="hidden h-3 w-px bg-white/25 sm:inline-block" aria-hidden="true" />
             <span className="inline-flex items-center gap-2">
               <MapPin className="h-3.5 w-3.5 text-[#E5A94C]" aria-hidden="true" />
-              To be announced
+              Bharat Ratna Shri Atal Bihari Vajpayee Ekana Cricket Stadium, Lucknow
             </span>
           </div>
         </div>

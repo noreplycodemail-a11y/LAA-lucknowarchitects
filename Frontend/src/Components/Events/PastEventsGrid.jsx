@@ -1,48 +1,44 @@
-import { useEffect, useRef, useState } from 'react'
+import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { ArrowLeft, ArrowRight, Expand, X } from 'lucide-react'
-import evNewspaper from '../../assets/events/event-b64-1.jpg'
-import evLafAgra from '../../assets/events/event-b64-2.jpg'
-import evKnowledge from '../../assets/events/event-b64-3.jpg'
-import evIiaCricket from '../../assets/events/event-b64-4.jpg'
-import evElection from '../../assets/events/event-b64-5.jpg'
-import evEkanaCricket from '../../assets/events/event-b64-6.jpg'
+import { ArrowRight, Film, Images, Search, X } from 'lucide-react'
+import { EVENT_ALBUMS } from '../../data/eventAlbumsData'
 
-const PAST_EVENTS = [
-  { id: 'laf-agra', tag: 'Event Album', title: 'LAF promotion at Agra Jaypee Palace', image: evLafAgra },
-  { id: 'knowledge-sanjay', tag: 'Event Album', title: 'Knowledge Session - Ar Sanjay Singh', image: evKnowledge },
-  { id: 'iia-cricket', tag: 'Event Album', title: 'Hosting Guest for IIA Cricket Tournament', image: evIiaCricket },
-  { id: 'cricket-ekana', tag: 'Event Album', title: 'Cricket Match Ekana', image: evEkanaCricket },
-  { id: 'newspaper', tag: 'Press Album', title: 'Newspaper', image: evNewspaper },
-  { id: 'election', tag: 'Press Album', title: 'Election - Amar Ujala, MyCity', image: evElection },
-]
+const FILTERS = ['All', 'Event Album', 'Press Coverage']
 
 const PastEventsGrid = () => {
-  const [selectedIdx, setSelectedIdx] = useState(null)
-  const dialogRef = useRef(null)
-  const activeItem = selectedIdx !== null ? PAST_EVENTS[selectedIdx] : null
+  const [activeFilter, setActiveFilter] = useState('All')
+  const [query, setQuery] = useState('')
 
-  useEffect(() => {
-    const dialog = dialogRef.current
-    if (!dialog) return
-    if (selectedIdx !== null && activeItem && !dialog.open) dialog.showModal()
-    if ((selectedIdx === null || !activeItem) && dialog.open) dialog.close()
-  }, [selectedIdx, activeItem])
+  const counts = useMemo(() => {
+    return {
+      All: EVENT_ALBUMS.length,
+      'Event Album': EVENT_ALBUMS.filter((a) => a.category === 'Event Album').length,
+      'Press Coverage': EVENT_ALBUMS.filter((a) => a.category === 'Press Coverage').length,
+    }
+  }, [])
 
-  const step = (dir) => {
-    setSelectedIdx((prev) => {
-      if (prev === null) return 0
-      return (prev + dir + PAST_EVENTS.length) % PAST_EVENTS.length
+  const filteredAlbums = useMemo(() => {
+    const q = query.trim().toLowerCase()
+    return EVENT_ALBUMS.filter((album) => {
+      const matchCat = activeFilter === 'All' || album.category === activeFilter
+      const matchQuery = !q || album.title.toLowerCase().includes(q)
+      return matchCat && matchQuery
     })
-  }
+  }, [activeFilter, query])
 
   return (
     <section
       aria-labelledby="past-events-heading"
-      className="bg-[#FAF7F2] py-16 sm:py-20 lg:py-24"
+      className="relative overflow-hidden bg-[#FAF7F2] py-16 sm:py-20 lg:py-24"
     >
-      <div className="mx-auto max-w-[1380px] px-5 lg:px-10">
+      <div
+        aria-hidden="true"
+        className="bg-arch-grid-fade pointer-events-none absolute inset-0 opacity-55"
+      />
+
+      <div className="relative mx-auto max-w-[1380px] px-5 lg:px-10">
+        {/* Balanced Header Row */}
         <div className="flex flex-col justify-between gap-6 border-b border-[#E6DAC4] pb-8 lg:flex-row lg:items-end">
           <div className="max-w-xl">
             <p className="inline-flex items-center gap-3 text-[11.5px] font-bold uppercase tracking-[0.22em] text-[#A8752A]">
@@ -57,7 +53,7 @@ const PastEventsGrid = () => {
               <span className="italic text-[#B37927]">LAA</span>
             </h2>
             <p className="mt-3 text-[15px] leading-relaxed text-[#57544E]">
-              Browse our event albums and relive the memories.
+              Browse all {EVENT_ALBUMS.length} event &amp; press albums and open any card to view its complete gallery.
             </p>
           </div>
 
@@ -78,124 +74,161 @@ const PastEventsGrid = () => {
           </Link>
         </div>
 
-        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {PAST_EVENTS.map((ev, idx) => (
-            <motion.button
-              key={ev.id}
-              type="button"
-              initial={{ opacity: 0, y: 18 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.18 }}
-              transition={{ duration: 0.48, delay: idx * 0.05 }}
-              onClick={() => setSelectedIdx(idx)}
-              className="group relative flex flex-col overflow-hidden rounded-xl border border-[#E4D8C1] bg-white p-2.5 text-left transition-all duration-300 hover:-translate-y-1 hover:border-[#D99B38] hover:shadow-[0_22px_45px_rgba(20,18,14,0.1)]"
-            >
-              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-lg bg-[#EAE4D9]">
-                <img
-                  src={ev.image}
-                  alt={ev.title}
-                  loading="lazy"
-                  className={`h-full w-full transition-transform duration-500 group-hover:scale-105 ${
-                    ev.tag === 'Press Album'
-                      ? 'bg-[#F4F0E8] object-contain p-1.5'
-                      : 'object-cover object-top'
+        {/* Filter Pills + Search */}
+        <div className="mt-8 flex flex-col justify-between gap-4 md:flex-row md:items-center">
+          <div
+            role="tablist"
+            aria-label="Filter event albums"
+            className="flex flex-wrap items-center gap-2"
+          >
+            {FILTERS.map((cat) => {
+              const isActive = activeFilter === cat
+              return (
+                <button
+                  key={cat}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  onClick={() => setActiveFilter(cat)}
+                  className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-[11.5px] font-bold uppercase tracking-[0.12em] transition-all ${
+                    isActive
+                      ? 'border-[#141416] bg-[#141416] text-[#F3BE63]'
+                      : 'border-[#DFD2BA] bg-white text-[#57544E] hover:border-[#C8923E] hover:text-[#141416]'
                   }`}
-                />
-                <span className="absolute left-3 top-3 rounded-full bg-[#121316]/88 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-[#F3BE63] backdrop-blur-sm">
-                  {ev.tag}
-                </span>
-                <span
-                  aria-hidden="true"
-                  className="absolute right-3 top-3 inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#121316]/75 text-white opacity-0 backdrop-blur-sm transition-opacity duration-200 group-hover:opacity-100"
                 >
-                  <Expand className="h-4 w-4" />
-                </span>
-              </div>
+                  <span>{cat === 'All' ? 'All Albums' : `${cat}s`}</span>
+                  <span
+                    className={`rounded-full px-1.5 py-0.5 text-[10px] tabular-nums ${
+                      isActive ? 'bg-white/15 text-white' : 'bg-[#F3ECE0] text-[#7A705E]'
+                    }`}
+                  >
+                    {counts[cat]}
+                  </span>
+                </button>
+              )
+            })}
+          </div>
 
-              <div className="flex flex-1 flex-col justify-between px-2 pb-2.5 pt-4">
-                <h3 className="text-[17px] font-bold leading-snug text-[#141416] transition-colors group-hover:text-[#A8752A]">
-                  {ev.title}
-                </h3>
-                <span className="mt-3 inline-flex items-center gap-1.5 text-[11.5px] font-bold uppercase tracking-[0.12em] text-[#B37927]">
-                  View Gallery
-                  <ArrowRight
-                    className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1"
-                    aria-hidden="true"
-                  />
-                </span>
-              </div>
-
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute bottom-0 right-0 h-5 w-5 bg-gradient-to-tl from-[#B87D24] via-[#DFA243] to-[#F3BE63] opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-                style={{ clipPath: 'polygon(100% 0, 100% 100%, 0 100%)' }}
-              />
-            </motion.button>
-          ))}
-        </div>
-      </div>
-
-      {/* Lightbox Dialog */}
-      <dialog
-        ref={dialogRef}
-        onCancel={(e) => {
-          e.preventDefault()
-          setSelectedIdx(null)
-        }}
-        onClick={(e) => {
-          if (e.target === dialogRef.current) setSelectedIdx(null)
-        }}
-        aria-label={activeItem ? activeItem.title : 'Event photo'}
-        className="lightbox-dialog fixed inset-0 m-auto max-h-[90dvh] w-[min(92vw,920px)] overflow-hidden rounded-xl border border-white/15 bg-[#101114] p-0 text-white shadow-2xl"
-      >
-        {activeItem && (
-          <div>
-            <div className="relative bg-black">
-              <img
-                src={activeItem.image}
-                alt={activeItem.title}
-                className="max-h-[68dvh] w-full object-contain"
-              />
+          <div className="relative w-full md:w-[300px]">
+            <Search
+              className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#9B8D75]"
+              aria-hidden="true"
+            />
+            <input
+              type="text"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Search event album..."
+              aria-label="Search event album"
+              className="h-11 w-full rounded-full border border-[#DFD2BA] bg-white pl-10 pr-9 text-[13.5px] text-[#141416] placeholder:text-[#9B8D75] focus:border-[#C8923E] focus:outline-none"
+            />
+            {query && (
               <button
                 type="button"
-                onClick={() => setSelectedIdx(null)}
-                aria-label="Close preview"
-                className="absolute right-4 top-4 inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#101114]/85 text-white hover:bg-[#E5A94C] hover:text-[#101114]"
+                onClick={() => setQuery('')}
+                aria-label="Clear search"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-[#9B8D75] hover:text-[#141416]"
               >
-                <X className="h-4 w-4" aria-hidden="true" />
+                <X className="h-4 w-4" />
               </button>
-            </div>
-            <div className="flex items-center justify-between gap-4 px-6 py-4">
-              <div>
-                <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#F3BE63]">
-                  {activeItem.tag}
-                </p>
-                <h3 className="mt-0.5 text-[18px] font-bold text-white">
-                  {activeItem.title}
-                </h3>
-              </div>
-              <div className="flex shrink-0 items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() => step(-1)}
-                  aria-label="Previous image"
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/25 hover:border-[#F3BE63] hover:text-[#F3BE63]"
+            )}
+          </div>
+        </div>
+
+        {/* Event Album Cards Grid */}
+        {filteredAlbums.length > 0 ? (
+          <div className="mt-9 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {filteredAlbums.map((album, idx) => {
+              const isPress = album.category === 'Press Coverage'
+              return (
+                <motion.div
+                  key={album.slug}
+                  initial={{ opacity: 0, y: 18 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.12 }}
+                  transition={{ duration: 0.42, delay: Math.min((idx % 6) * 0.04, 0.2) }}
                 >
-                  <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => step(1)}
-                  aria-label="Next image"
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/25 hover:border-[#F3BE63] hover:text-[#F3BE63]"
-                >
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </button>
-              </div>
-            </div>
+                  <Link
+                    to={`/events/${album.slug}`}
+                    className="group relative flex h-full flex-col overflow-hidden rounded-xl border border-[#E4D8C1] bg-white p-2.5 text-left transition-all duration-300 hover:-translate-y-1 hover:border-[#D99B38] hover:shadow-[0_22px_45px_rgba(20,18,14,0.1)]"
+                  >
+                    <div className="relative aspect-[4/3] w-full overflow-hidden rounded-lg bg-[#F0EAE0]">
+                      {album.cover ? (
+                        <img
+                          src={album.cover}
+                          alt={album.title}
+                          loading={idx < 6 ? 'eager' : 'lazy'}
+                          className={`h-full w-full transition-transform duration-500 group-hover:scale-105 ${
+                            isPress
+                              ? 'bg-[#F4F0E8] object-contain p-1.5'
+                              : 'object-cover object-top'
+                          }`}
+                        />
+                      ) : (
+                        <div className="flex h-full w-full items-center justify-center text-[12px] font-semibold uppercase tracking-[0.15em] text-[#8B7E68]">
+                          No Preview
+                        </div>
+                      )}
+
+                      <span className="absolute left-3 top-3 rounded-full bg-[#121316]/88 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-[#F3BE63] backdrop-blur-sm">
+                        {album.category}
+                      </span>
+
+                      <span className="absolute bottom-3 right-3 inline-flex items-center gap-2 rounded-full bg-[#121316]/82 px-3 py-1 text-[10.5px] font-semibold text-white backdrop-blur-sm tabular-nums">
+                        <span className="inline-flex items-center gap-1">
+                          <Images className="h-3 w-3 text-[#F3BE63]" aria-hidden="true" />
+                          {album.images.length}
+                        </span>
+                        {album.videos.length > 0 && (
+                          <span className="inline-flex items-center gap-1 border-l border-white/25 pl-2">
+                            <Film className="h-3 w-3 text-[#F3BE63]" aria-hidden="true" />
+                            {album.videos.length}
+                          </span>
+                        )}
+                      </span>
+                    </div>
+
+                    <div className="flex flex-1 flex-col justify-between px-2 pb-2.5 pt-4">
+                      <h3 className="text-[16.5px] font-bold leading-snug text-[#141416] transition-colors group-hover:text-[#A8752A]">
+                        {album.title}
+                      </h3>
+                      <span className="mt-3 inline-flex items-center gap-1.5 text-[11.5px] font-bold uppercase tracking-[0.12em] text-[#B37927]">
+                        Open Album
+                        <ArrowRight
+                          className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1"
+                          aria-hidden="true"
+                        />
+                      </span>
+                    </div>
+
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute bottom-0 right-0 h-5 w-5 bg-gradient-to-tl from-[#B87D24] via-[#DFA243] to-[#F3BE63] opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                      style={{ clipPath: 'polygon(100% 0, 100% 100%, 0 100%)' }}
+                    />
+                  </Link>
+                </motion.div>
+              )
+            })}
+          </div>
+        ) : (
+          <div className="mt-10 rounded-xl border border-[#E6DAC4] bg-white py-14 text-center">
+            <p className="text-[15px] font-semibold text-[#141416]">
+              No albums matched &ldquo;{query}&rdquo;
+            </p>
+            <button
+              type="button"
+              onClick={() => {
+                setQuery('')
+                setActiveFilter('All')
+              }}
+              className="mt-4 rounded-full bg-[#141416] px-5 py-2 text-[11.5px] font-bold uppercase tracking-[0.14em] text-[#F3BE63]"
+            >
+              Show All Albums
+            </button>
           </div>
         )}
-      </dialog>
+      </div>
     </section>
   )
 }

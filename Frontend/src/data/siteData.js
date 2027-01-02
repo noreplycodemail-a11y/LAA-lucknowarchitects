@@ -9,7 +9,7 @@ import repunjayPhoto from '../assets/team/Office Bearers/Ar. Repunjay Patel.png'
 import avinashPhoto from '../assets/team/Office Bearers/Ar. AVINASH GHAI.webp'
 import naveenPhoto from '../assets/team/Office Bearers/Ar. NAVEEN SINGH.webp'
 import rahulPhoto from '../assets/team/Office Bearers/Ar. Rahul Jadon.webp'
-import ashutoshPhoto from '../assets/team/Office Bearers/Ar. ASHUTOSH VERMA.png'
+import ashutoshPhoto from '../assets/team/Office Bearers/ashutosh.jpeg'
 import pushpendraPhoto from '../assets/team/Office Bearers/Ar. Pushpendra Kumar.webp'
 
 export const MEDIA = {
@@ -146,7 +146,7 @@ export const EVENTS_DATA = [
     dateMonth: 'JAN',
     dateYear: '2027',
     title: 'LAF 3.0 Celebrating Architecture',
-    location: 'To be announced',
+    location: 'Bharat Ratna Shri Atal Bihari Vajpayee Ekana Cricket Stadium, Lucknow',
     excerpt:
       'Expressway Pradesh, Vision 2047 – Designing the Future. The festival that brings Lucknow’s architects, designers, students and building-industry partners together.',
     image: heroFestival,

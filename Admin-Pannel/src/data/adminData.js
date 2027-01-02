@@ -15,28 +15,28 @@ export const OFFICE_BEARERS_SEED = [
   { id: 'ob-1', name: 'Ar. Prashant Pal Singh', designation: 'Immediate Past President', phone: '9838805222', group: 'Office Bearers', status: 'Active' },
   { id: 'ob-2', name: 'Ar. Repunjay Patel', designation: 'President', phone: '9919828111', group: 'Office Bearers', status: 'Active' },
   { id: 'ob-3', name: 'Ar. Avinash Ghai', designation: 'Vice President', phone: '9335768466', group: 'Office Bearers', status: 'Active' },
-  { id: 'ob-4', name: 'Ar. Ashutosh Verma', designation: 'General Secretary', phone: '8299092944', group: 'Office Bearers', status: 'Active' },
+  { id: 'ob-4', name: 'Ar. Ashutosh Verma', designation: 'Secretary', phone: '8299092944', group: 'Office Bearers', status: 'Active' },
   { id: 'ob-5', name: 'Ar. Rahul Jadon', designation: 'Joint Secretary', phone: '8700118385', group: 'Office Bearers', status: 'Active' },
   { id: 'ob-6', name: 'Ar. Pushpendra Kumar', designation: 'Joint Secretary', phone: '9140020320', group: 'Office Bearers', status: 'Active' },
-  { id: 'ob-7', name: 'Ar. Naveen Singh', designation: 'Treasurer', phone: '', group: 'Office Bearers', status: 'Active' },
+  { id: 'ob-7', name: 'Ar. Naveen Singh', designation: 'Treasurer', phone: '8840909288', group: 'Office Bearers', status: 'Active' },
 ]
 
 export const EXECUTIVE_MEMBERS_SEED = [
-  { id: 'ex-1', name: 'Ar. Gopal Tripathi', designation: 'Executive Member', phone: '', group: 'Executive Members', status: 'Active' },
+  { id: 'ex-1', name: 'Ar. Gopal Tripathi', designation: 'Executive Member', phone: '9654401420', group: 'Executive Members', status: 'Active' },
   { id: 'ex-2', name: 'Ar. Anshu Singh', designation: 'Executive Member', phone: '9628460460', group: 'Executive Members', status: 'Active' },
-  { id: 'ex-3', name: 'Ar. Umesh Kumar Gupta', designation: 'Executive Member', phone: '', group: 'Executive Members', status: 'Active' },
-  { id: 'ex-4', name: 'Ar. Vaibhav Goel', designation: 'Executive Member', phone: '', group: 'Executive Members', status: 'Active' },
-  { id: 'ex-5', name: 'Ar. Roli Singh', designation: 'Executive Member', phone: '', group: 'Executive Members', status: 'Active' },
-  { id: 'ex-6', name: 'Ar. Alok Verma', designation: 'Executive Member', phone: '9936127117', group: 'Executive Members', status: 'Active' },
-  { id: 'ex-7', name: 'Ar. Anjaneya Sharma', designation: 'Executive Member', phone: '', group: 'Executive Members', status: 'Active' },
+  { id: 'ex-3', name: 'Ar. Umesh Kumar Gupta', designation: 'Executive Member', phone: '8299015188', group: 'Executive Members', status: 'Active' },
+  { id: 'ex-4', name: 'Ar. Vaibhav Goel', designation: 'Executive Member', phone: '9794980008', group: 'Executive Members', status: 'Active' },
+  { id: 'ex-5', name: 'Ar. Roli Singh', designation: 'Executive Member', phone: '7565052609', group: 'Executive Members', status: 'Active' },
+  { id: 'ex-6', name: 'Ar. Alok Kumar Verma', designation: 'Executive Member', phone: '8795810251', group: 'Executive Members', status: 'Active' },
+  { id: 'ex-7', name: 'Ar. Anjaneya Sharma', designation: 'Executive Member', phone: '7007589953', group: 'Executive Members', status: 'Active' },
   { id: 'ex-8', name: 'Ar. Himanshu Diwakar', designation: 'Executive Member', phone: '7881188001', group: 'Executive Members', status: 'Active' },
-  { id: 'ex-9', name: 'Ar. Nitin Saxena', designation: 'Executive Member', phone: '', group: 'Executive Members', status: 'Active' },
-  { id: 'ex-10', name: 'Ar. Prashant Tiwari', designation: 'Executive Member', phone: '', group: 'Executive Members', status: 'Active' },
-  { id: 'ex-11', name: 'Ar. Shalini Diwaker', designation: 'Executive Member', phone: '', group: 'Executive Members', status: 'Active' },
-  { id: 'ex-12', name: 'Ar. Mohammad Sohrab Khan', designation: 'Executive Member', phone: '', group: 'Executive Members', status: 'Active' },
-  { id: 'ex-13', name: 'Ar. Juwairiya Qamruddin', designation: 'Executive Member', phone: '', group: 'Executive Members', status: 'Active' },
-  { id: 'ex-14', name: 'Ar. Krishan Mohan Prajapati', designation: 'Executive Member', phone: '', group: 'Executive Members', status: 'Active' },
-  { id: 'ex-15', name: 'Ar. Akhilesh Pal', designation: 'Executive Member', phone: '', group: 'Executive Members', status: 'Active' },
+  { id: 'ex-9', name: 'Ar. Nitin Saxena', designation: 'Executive Member', phone: '8808023129', group: 'Executive Members', status: 'Active' },
+  { id: 'ex-10', name: 'Ar. Prashant Tiwari', designation: 'Executive Member', phone: '8127400589', group: 'Executive Members', status: 'Active' },
+  { id: 'ex-11', name: 'Ar. Shalini Diwaker', designation: 'Executive Member', phone: '9795129335', group: 'Executive Members', status: 'Active' },
+  { id: 'ex-12', name: 'Ar. Mohammad Sohrab Khan', designation: 'Executive Member', phone: '7398195544', group: 'Executive Members', status: 'Active' },
+  { id: 'ex-13', name: 'Ar. Juwairiya Qamruddin', designation: 'Executive Member', phone: '9918073888', group: 'Executive Members', status: 'Active' },
+  { id: 'ex-14', name: 'Ar. Krishan Mohan Prajapati', designation: 'Executive Member', phone: '8317022937', group: 'Executive Members', status: 'Active' },
+  { id: 'ex-15', name: 'Ar. Akhilesh Pal', designation: 'Executive Member', phone: '7985580463', group: 'Executive Members', status: 'Active' },
 ]
 
 export const INTELLECT_COUNCIL_SEED = [
@@ -93,7 +93,7 @@ export const BLOGS_SEED = [
 ]
 
 export const EVENTS_SEED = [
-  { id: 'e-1', title: 'LAF 3.0 Celebrating Architecture', dates: '22, 23, 24 January 2027', venue: 'To be announced', category: 'Flagship Festival', status: 'Upcoming' },
+  { id: 'e-1', title: 'LAF 3.0 Celebrating Architecture', dates: '22, 23, 24 January 2027', venue: 'Bharat Ratna Shri Atal Bihari Vajpayee Ekana Cricket Stadium, Lucknow', category: 'Flagship Festival', status: 'Upcoming' },
   { id: 'e-2', title: 'Knowledge Session – Ar Sanjay Singh', dates: '2026', venue: 'Lucknow', category: 'Knowledge', status: 'Completed' },
   { id: 'e-3', title: 'LAF promotion at Agra Jaypee Palace', dates: '2026', venue: 'Agra', category: 'Outreach', status: 'Completed' },
   { id: 'e-4', title: 'Hosting Guest for IIA Cricket Tournament', dates: '2026', venue: 'Lucknow', category: 'Sports & Community', status: 'Completed' },
